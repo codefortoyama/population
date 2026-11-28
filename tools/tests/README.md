@@ -13,6 +13,23 @@ node tools/tests/run_landing.js      # ランディング: 主要値・表・注
 ```
 
 すべて成功で終了コード0、失敗時は非0。CI では5本を順に実行してください。
+まとめて実行するには `node tools/tests/run_all.js`（5本＋UI/UXハーネスの退行チェック）。
+
+## UI/UX 改善ハーネス
+
+`uiux/PLAN.md` の改善計画の各項目（U1〜U25）を、受け入れ条件として機械判定します。
+
+```
+node tools/tests/run_uiux.js                    # 進捗レポート（PASS / TODO / REGR）
+node tools/tests/run_uiux.js --only=U1          # 1項目だけ確認（失敗で非0）
+node tools/tests/run_uiux.js --phase=1          # フェーズ完了の判定（P1までに失敗があれば非0）
+node tools/tests/run_uiux.js --update-baseline  # 通った項目を uiux/baseline.json に記録
+node tools/tests/run_uiux.js --ratchet          # baseline の項目が落ちたら非0（run_all.js が使用）
+```
+
+- `uiux/checks.js`：チェック定義（ID・フェーズ・判定）。項目を足すときはここと `PLAN.md` を両方更新。
+- `uiux/lib.js`：3ページの読み込みとサンドボックス実行、HTML/CSS の簡易解析、色差（ΔE）。
+- `harness.js` の `makeSandbox({ search: "?age=a65" })` で、URL パラメータ付きの読み込みを再現できます（`location`・`history`・`URL` のスタブ付き）。
 
 ## 何を検証しているか
 - `run_overview.js`：全市／町丁／町名集約／地区集約 × 全年齢区分で `render()` が例外なく完了すること。ランキングの並びが町丁系で差の絶対値降順であること。

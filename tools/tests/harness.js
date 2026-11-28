@@ -7,20 +7,35 @@ const vm = require("vm");
 const ROOT = path.resolve(__dirname, "..", "..");
 
 function makeEl() {
-  return {
-    textContent: "", innerHTML: "", disabled: false, value: "2020", checked: false,
-    style: {}, dataset: {}, classList: { toggle() {}, add() {}, remove() {} },
+  const el = {
+    textContent: "", innerHTML: "", disabled: false, value: "2020", checked: false, hidden: false,
+    style: {}, dataset: {}, attrs: {}, classList: { toggle() {}, add() {}, remove() {}, contains() { return false; } },
     addEventListener() {}, appendChild() {},
+    setAttribute(k, v) { el.attrs[k] = String(v); },
+    getAttribute(k) { return k in el.attrs ? el.attrs[k] : null; },
+    removeAttribute(k) { delete el.attrs[k]; },
+    querySelector() { return makeEl(); },
+    querySelectorAll() { return []; },
+    closest() { return null; },
   };
+  return el;
 }
 
+/* opts.dataFiles: data scripts to preload (default: towns/townage/censustown)
+ * opts.search:    location.search for URL-parameter tests (e.g. "?age=a65") */
 function makeSandbox(opts) {
   opts = opts || {};
   const ids = {};
   const made = [];
+  const urls = [];
+  const search = opts.search || "";
   const sandbox = {
     console,
+    URL, URLSearchParams,
     __made: made,
+    __urls: urls,
+    location: { search, hash: "", href: "https://example.test/dashboard.html" + search },
+    history: { replaceState(_s, _t, u) { urls.push(String(u)); }, pushState(_s, _t, u) { urls.push(String(u)); } },
     document: {
       getElementById(id) { if (!ids[id]) ids[id] = makeEl(); return ids[id]; },
       querySelector: () => ({ innerHTML: "", appendChild() {} }),
@@ -34,6 +49,7 @@ function makeSandbox(opts) {
       matchMedia: () => ({ matches: false }),
     },
   };
+  sandbox.document.body = makeEl();
   vm.createContext(sandbox);
   const domIds = [
     "kCensusLabel", "kJukiLabel", "kDiffLabel", "kCensus", "kCensusDate", "kJuki", "kJukiDate",
@@ -53,7 +69,7 @@ function makeSandbox(opts) {
   const blocks = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map((m) => m[1]);
   const inline = blocks.reduce((a, b) => (b.length > a.length ? b : a), "");
   vm.runInContext(inline, sandbox, { filename: "index-inline" });
-  return { sandbox, made, ids };
+  return { sandbox, made, ids, urls };
 }
 
-module.exports = { ROOT, makeSandbox };
+module.exports = { ROOT, makeEl, makeSandbox };

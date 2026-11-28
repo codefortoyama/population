@@ -48,5 +48,24 @@ sandbox.renderNational();
 check("Tokyo scale restored", !scale.textContent.includes("東京23区を除く") &&
   (grid.innerHTML.match(/ hidden>/g) || []).length === 0);
 
+// 地方ボタン：中部（9県）で絞り込むと38地点が非表示、もう一度押すと解除される
+const vm = require("vm");
+const reg = vm.runInContext(`(function(){
+  natSel = {}; natFiltered = false;
+  const idx = natRegionIdx(2);
+  idx.forEach(function(k){ natSel[k] = true; }); natFiltered = true;
+  renderNational();
+  const g = document.getElementById('natGrid').innerHTML;
+  const res = { n: idx.length, hidden: (g.match(/ hidden>/g) || []).length, on: natRegionOn(2), msg: document.getElementById('natFilterMsg').textContent };
+  idx.forEach(function(k){ delete natSel[k]; }); natFiltered = false;
+  renderNational();
+  res.after = (document.getElementById('natGrid').innerHTML.match(/ hidden>/g) || []).length;
+  return res;
+})()`, sandbox);
+check("region 中部 has 9 prefectures", reg.n === 9, "n=" + reg.n);
+check("region filter hides the other 38", reg.hidden === 38 && reg.on === true, "hidden=" + reg.hidden);
+check("region filter message", reg.msg.includes("9県で絞り込み中"), reg.msg);
+check("region filter can be cleared", reg.after === 0, "hidden=" + reg.after);
+
 console.log(fail === 0 ? "NATIONAL: all passed" : "NATIONAL: " + fail + " failures");
 process.exit(fail === 0 ? 0 : 1);

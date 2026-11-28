@@ -1,0 +1,92 @@
+/* 富山市人口ビューアー 共通スタイル（index.html / dashboard.html / students.html） */
+:root{--navy:#0b3d6b;--navy2:#125a8a;--ink:#1f2933;--muted:#5b6770;--bg:#f4f7fb;--card:#fff;--line:#d9e1e8;--accent:#e67e22;--accent-soft:#fff1df;--teal:#0f766e;--neg:#c0504d;--pos:#2a7f62;
+ /* 差＝国勢−住基。赤＝国勢が多い（正）、青＝住基が多い（負）。全タブ・全ページで共通 */
+ --census-more:#c0392b;--juki-more:#0b5cad;
+ --radius-lg:22px;--radius-md:16px;--radius-sm:12px;--hairline:1px solid rgba(11,61,107,.08);--shadow:0 1px 2px rgba(11,61,107,.04),0 18px 40px -20px rgba(11,61,107,.28);--shadow-soft:0 1px 2px rgba(11,61,107,.04),0 10px 24px -16px rgba(11,61,107,.24)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,"Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;margin:0;background:var(--bg);color:var(--ink);line-height:1.75}
+a{color:#0b5cad}
+a:hover{text-decoration-thickness:2px}
+.skip{position:absolute;left:-9999px;top:0;background:#fff;color:var(--navy);padding:8px 16px;z-index:100}
+.skip:focus{left:0}
+:focus-visible{outline:3px solid #f0a000;outline-offset:2px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+/* ページ見出し＋サイトナビ（ダッシュボード・大学生×差） */
+.site-header{background:linear-gradient(135deg,#0a3660 0%,#125a8a 62%,#0f766e 140%);color:#fff;padding:22px 0 0}
+.site-header h1{margin:0;font-size:clamp(1.35rem,3.2vw,1.8rem);line-height:1.35;font-family:"Hiragino Mincho ProN","Yu Mincho",serif}
+.site-header .lead{margin:6px 0 0;max-width:46rem;color:#dbe9f3;font-size:.92rem;line-height:1.7}
+.site-nav{display:flex;flex-wrap:wrap;align-items:flex-end;gap:6px 4px;margin-top:16px}
+.site-tabs{display:flex;flex-wrap:wrap;gap:4px}
+.site-nav a,.site-nav button{font:inherit;font-size:.92rem;font-weight:600;display:inline-block;padding:9px 16px;border:1px solid rgba(255,255,255,.4);border-bottom:0;border-radius:10px 10px 0 0;background:transparent;color:#fff;text-decoration:none;cursor:pointer}
+.site-nav a:hover,.site-nav button:hover{background:rgba(255,255,255,.16)}
+.site-nav [aria-current="page"],.site-nav [aria-selected="true"]{background:var(--bg);border-color:var(--bg);color:var(--navy);font-weight:700}
+.site-nav :focus-visible{outline-offset:-3px}
+/* ランディング用の細い帯 */
+.site-bar{background:#0a3660}
+.site-bar .site-nav{margin:0;padding:8px 0;align-items:center}
+.site-bar .site-nav a{border:0;border-radius:999px;padding:6px 14px;font-size:.88rem}
+.site-bar .site-nav [aria-current="page"]{background:#fff;color:var(--navy)}
+
+/* ボタン */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:10px 22px;border-radius:999px;border:1px solid rgba(11,61,107,.14);background:#fff;color:var(--navy);text-decoration:none;font-weight:700;font-size:.95rem;box-shadow:0 1px 2px rgba(11,61,107,.06),0 8px 18px -12px rgba(11,61,107,.35);transition:transform .18s ease,box-shadow .18s ease,background .18s ease}
+.btn:hover{background:#fff;transform:translateY(-1px);box-shadow:0 2px 4px rgba(11,61,107,.08),0 14px 24px -14px rgba(11,61,107,.4);text-decoration:none}
+.btn.primary{background:linear-gradient(135deg,#f4933b,#e06f0f);border-color:transparent;color:#fff;box-shadow:0 10px 22px -10px rgba(230,126,34,.65)}
+.btn.primary:hover{background:linear-gradient(135deg,#f7a04e,#d9670c)}
+.btn-sm{font:inherit;font-size:.92rem;font-weight:600;padding:6px 16px;border:1px solid rgba(11,61,107,.2);border-radius:999px;background:#fff;color:var(--navy);cursor:pointer}
+.btn-sm:hover:not(:disabled){background:#eef4fb}
+.btn-sm:disabled{opacity:.5;cursor:not-allowed}
+
+/* フォーム部品 */
+select,input[type="text"],input[list]{font:inherit;font-size:1rem;padding:6px 10px;border:1px solid #b8c6d2;border-radius:8px;background:#fff;color:var(--ink)}
+.controls{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
+.controls .radios label{margin-right:12px;white-space:nowrap}
+
+/* カード・KPI・注記 */
+.card{background:linear-gradient(180deg,#fff 0%,#fcfdfe 100%);border:var(--hairline);border-radius:var(--radius-lg);box-shadow:var(--shadow);padding:26px}
+.card h3{margin:0 0 10px;color:var(--navy);font-size:1.15rem}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:12px;margin:16px 0}
+.kpi{background:linear-gradient(180deg,#f8fbfd,#eef4f9);border:1px solid rgba(11,61,107,.07);border-radius:14px;padding:15px 17px}
+.kpi span{display:block;color:var(--muted);font-size:.8rem}
+.kpi b{display:block;color:var(--navy);font-size:1.45rem;line-height:1.35}
+.kpi small{color:var(--muted);font-size:.78rem}
+.note{margin:14px 0 0;padding:12px 14px;background:#eef4fb;border-left:6px solid var(--navy);border-radius:8px;color:#33414d;font-size:.88rem}
+.note.warm{background:#fff8ec;border-left-color:var(--accent)}
+.note.danger{background:#fdf1f1;border-left-color:var(--census-more)}
+.hint{color:var(--muted);font-size:.88rem}
+.count{font-size:.8em;color:var(--muted);font-weight:400}
+.chartbox{position:relative}
+.scroll-x{overflow-x:auto}
+
+/* 表 */
+.table-wrap{max-height:560px;overflow:auto;border:var(--hairline);border-radius:var(--radius-md);background:#fff;box-shadow:0 1px 2px rgba(11,61,107,.04)}
+table{width:100%;border-collapse:collapse;font-size:.88rem}
+caption{text-align:left;padding:12px 14px;color:var(--muted);font-size:.82rem;border-bottom:1px solid var(--line)}
+thead th{position:sticky;top:0;z-index:2;background:#eaf1f7;color:var(--navy);text-align:right;padding:0;border-bottom:1px solid #cfdce7;white-space:nowrap}
+thead th:first-child,thead th:nth-child(2){text-align:left}
+thead th button{all:unset;display:block;width:100%;padding:10px 12px;cursor:pointer;text-align:inherit;font-weight:700}
+thead th button:hover{background:#dfeaf4}
+thead th button:focus-visible{outline:3px solid #f0a000;outline-offset:-3px}
+thead th .arrow{font-size:.75em;color:#7a8b99;margin-left:3px}
+tbody td{padding:9px 12px;border-bottom:1px solid #edf1f5;text-align:right;white-space:nowrap}
+tbody td:first-child,tbody td:nth-child(2){text-align:left}
+tbody tr:hover{background:#f7fafc}
+tbody tr.toyama td{background:var(--accent-soft);font-weight:700}
+.num{font-variant-numeric:tabular-nums}
+.pct.pos{color:var(--pos)}
+.pct.neg{color:var(--neg)}
+
+/* フッター */
+.footer{background:#082f55;color:#c9dceb;padding:28px 0;font-size:.85rem}
+.footer .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between}
+.footer p{margin:0}
+.footer a{color:#dcecf7}
+
+@media (max-width:620px){
+ .wrap{padding:0 16px}
+ .card{padding:18px;border-radius:18px}
+ .site-nav a,.site-nav button{padding:8px 11px;font-size:.85rem}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}.btn:hover{transform:none}}

@@ -33,17 +33,8 @@ addEventListener('load',function(){if('requestIdleCallback' in window){requestId
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2032%2032'%3E%3Crect%20width='32'%20height='32'%20rx='6'%20fill='%230b3d6b'/%3E%3Ctext%20x='16'%20y='22'%20font-size='16'%20text-anchor='middle'%20fill='%23fff'%20font-family='sans-serif'%3E%E5%AF%8C%3C/text%3E%3C/svg%3E">
 <link rel="preload" as="image" href="./assets/eyecatch-1080.jpg" imagesrcset="./assets/eyecatch-720.jpg 720w, ./assets/eyecatch-1080.jpg 1080w, ./assets/eyecatch.jpg 1440w" imagesizes="100vw" fetchpriority="high">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="./assets/site.css">
 <style>
-:root{--navy:#0b3d6b;--navy2:#125a8a;--ink:#1f2933;--muted:#5b6770;--bg:#f4f7fb;--card:#fff;--line:#d9e1e8;--accent:#e67e22;--accent-soft:#fff1df;--teal:#0f766e;--neg:#c0504d;--pos:#2a7f62;--radius-lg:22px;--radius-md:16px;--radius-sm:12px;--hairline:1px solid rgba(11,61,107,.08);--shadow:0 1px 2px rgba(11,61,107,.04),0 18px 40px -20px rgba(11,61,107,.28);--shadow-soft:0 1px 2px rgba(11,61,107,.04),0 10px 24px -16px rgba(11,61,107,.24)}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{font-family:system-ui,"Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;margin:0;background:var(--bg);color:var(--ink);line-height:1.75}
-a{color:#0b5cad}
-a:hover{text-decoration-thickness:2px}
-.skip{position:absolute;left:-9999px;top:0;background:#fff;color:var(--navy);padding:8px 16px;z-index:100}
-.skip:focus{left:0}
-:focus-visible{outline:3px solid #f0a000;outline-offset:2px}
-.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
 .hero{position:relative;overflow:hidden;background:#eef4f9;color:var(--ink);padding:0}
 .hero h1.hero-media{margin:0;font-size:0;line-height:0;background:#dcebf5;border-bottom:1px solid #dbe6ee}
 .hero-media img{display:block;width:100%;height:auto}
@@ -53,10 +44,6 @@ a:hover{text-decoration-thickness:2px}
 .hero h1{margin:0;font-size:clamp(2.1rem,5.4vw,3.5rem);line-height:1.22;letter-spacing:.02em;font-family:"Hiragino Mincho ProN","Yu Mincho",serif;font-weight:700}
 .hero-lead{max-width:52rem;margin:0;font-size:1.02rem;line-height:1.95;color:#33414d}
 .hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:10px 22px;border-radius:999px;border:1px solid rgba(11,61,107,.14);background:#fff;color:var(--navy);text-decoration:none;font-weight:700;font-size:.95rem;box-shadow:0 1px 2px rgba(11,61,107,.06),0 8px 18px -12px rgba(11,61,107,.35);transition:transform .18s ease,box-shadow .18s ease,background .18s ease}
-.btn:hover{background:#fff;transform:translateY(-1px);box-shadow:0 2px 4px rgba(11,61,107,.08),0 14px 24px -14px rgba(11,61,107,.4);text-decoration:none}
-.btn.primary{background:linear-gradient(135deg,#f4933b,#e06f0f);border-color:transparent;color:#fff;box-shadow:0 10px 22px -10px rgba(230,126,34,.65)}
-.btn.primary:hover{background:linear-gradient(135deg,#f7a04e,#d9670c)}
 .hero-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-top:26px}
 .hero-stat{position:relative;overflow:hidden;background:linear-gradient(180deg,#fff 0%,#fbfdff 100%);border:var(--hairline);border-radius:var(--radius-md);padding:18px 20px;box-shadow:var(--shadow-soft)}
 .hero-stat::before{content:"";position:absolute;inset:0 0 auto;height:3px;background:linear-gradient(90deg,var(--navy2),rgba(18,90,138,0))}
@@ -70,19 +57,13 @@ a:hover{text-decoration-thickness:2px}
 .toc-inner{display:flex;gap:4px;overflow-x:auto;max-width:1080px;margin:0 auto;padding:0 12px}
 .toc a{display:block;flex:0 0 auto;padding:13px 12px;color:var(--navy);text-decoration:none;font-size:.88rem;font-weight:600;border-bottom:3px solid transparent}
 .toc a:hover{border-bottom-color:var(--accent);text-decoration:none}
+.toc a[aria-current="true"]{border-bottom-color:var(--accent);color:#9a4a00}
 .section{padding:54px 0;scroll-margin-top:64px}
 .section.alt{background:#eef3f8;border-top:1px solid #dfe8f0;border-bottom:1px solid #dfe8f0}
 .section-head{max-width:760px;margin-bottom:22px}
 .section-head .kicker{margin:0 0 6px;color:var(--teal);font-weight:700;font-size:.82rem;letter-spacing:.14em}
 .section-head h2{margin:0 0 10px;font-size:clamp(1.5rem,3.4vw,2.1rem);line-height:1.4;color:var(--navy);font-family:"Hiragino Mincho ProN","Yu Mincho",serif}
 .section-head p{margin:0;color:#43505b;font-size:.98rem}
-.card{background:linear-gradient(180deg,#fff 0%,#fcfdfe 100%);border:var(--hairline);border-radius:var(--radius-lg);box-shadow:var(--shadow);padding:26px}
-.card h3{margin:0 0 10px;color:var(--navy);font-size:1.15rem}
-.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:12px;margin:16px 0}
-.kpi{background:linear-gradient(180deg,#f8fbfd,#eef4f9);border:1px solid rgba(11,61,107,.07);border-radius:14px;padding:15px 17px}
-.kpi span{display:block;color:var(--muted);font-size:.8rem}
-.kpi b{display:block;color:var(--navy);font-size:1.45rem;line-height:1.35}
-.kpi small{color:var(--muted);font-size:.78rem}
 .chart-wrap{position:relative;height:370px;margin-top:14px}
 .chart-wrap.tall{height:430px}
 .chart-note{margin:10px 0 0;color:var(--muted);font-size:.8rem}
@@ -94,27 +75,10 @@ a:hover{text-decoration-thickness:2px}
 .side-stat small{display:block;color:var(--muted);font-size:.78rem;margin-top:2px}
 .highlight{background:var(--accent-soft);border-color:#f3c98f}
 .highlight b{color:#9a4a00}
-.note{margin:14px 0 0;padding:12px 14px;background:#eef4fb;border-left:6px solid var(--navy);border-radius:8px;color:#33414d;font-size:.88rem}
-.note.warm{background:#fff8ec;border-left-color:var(--accent)}
 .table-tools{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between;margin:16px 0 10px}
 .table-tools p{margin:0;color:var(--muted);font-size:.82rem}
-.table-wrap{max-height:560px;overflow:auto;border:var(--hairline);border-radius:var(--radius-md);background:#fff;box-shadow:0 1px 2px rgba(11,61,107,.04)}
-table{width:100%;border-collapse:collapse;font-size:.88rem}
-caption{text-align:left;padding:12px 14px;color:var(--muted);font-size:.82rem;border-bottom:1px solid var(--line)}
-thead th{position:sticky;top:0;z-index:2;background:#eaf1f7;color:var(--navy);text-align:right;padding:0;border-bottom:1px solid #cfdce7;white-space:nowrap}
-thead th:first-child,thead th:nth-child(2){text-align:left}
-thead th button{all:unset;display:block;width:100%;padding:10px 12px;cursor:pointer;text-align:inherit;font-weight:700}
-thead th button:hover{background:#dfeaf4}
-thead th button:focus-visible{outline:3px solid #f0a000;outline-offset:-3px}
-thead th .arrow{font-size:.75em;color:#7a8b99;margin-left:3px}
-tbody td{padding:9px 12px;border-bottom:1px solid #edf1f5;text-align:right;white-space:nowrap}
-tbody td:first-child,tbody td:nth-child(2){text-align:left}
-tbody tr:hover{background:#f7fafc}
 tbody tr.is-toyama{background:var(--accent-soft);font-weight:700}
 tbody tr.is-toyama:hover{background:#ffe8cc}
-.num{font-variant-numeric:tabular-nums}
-.pct.pos{color:var(--pos)}
-.pct.neg{color:var(--neg)}
 .bar{display:inline-block;width:58px;height:8px;background:#e6ecf1;border-radius:999px;overflow:hidden;vertical-align:middle;margin-right:7px}
 .barFill{display:block;height:100%;border-radius:999px}
 .barFill.pos{background:var(--pos)}
@@ -156,10 +120,6 @@ tbody tr.is-toyama:hover{background:#ffe8cc}
 .notes li{margin:4px 0;font-size:.9rem;color:#3d4a55}
 .notes p{font-size:.9rem;color:#3d4a55;margin:0 0 12px}
 .notes a{word-break:break-word}
-.footer{background:#082f55;color:#c9dceb;padding:28px 0;font-size:.85rem}
-.footer .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between}
-.footer a{color:#dcecf7}
-.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 @media (max-width:860px){
  .split{grid-template-columns:1fr}
  .chart-wrap{height:310px}
@@ -187,10 +147,13 @@ tbody tr.is-toyama:hover{background:#ffe8cc}
  .city-card:hover{transform:translateY(-3px);box-shadow:0 2px 4px rgba(11,61,107,.05),0 20px 40px -22px rgba(11,61,107,.4)}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,.city-card{transition:none}.btn:hover,.city-card:hover{transform:none}}
+.question .q-link{display:inline-block;margin-top:12px;font-weight:700;font-size:.9rem}
+.question .q-link+.q-link{margin-left:16px}
 </style>
 </head>
 <body>
 <a class="skip" href="#main">本文へ移動</a>
+<div class="site-bar"><div class="wrap"><nav class="site-nav" aria-label="サイト内の移動"><a href="./index.html" aria-current="page">ホーム</a><a href="./dashboard.html">町丁・年齢</a><a href="./dashboard.html?tab=rank">ランキング</a><a href="./dashboard.html?tab=national">全国比較</a><a href="./students.html">大学生×差</a></nav></div></div>
 
 <header class="hero">
 <h1 class="hero-media"><img src="./assets/eyecatch.jpg" srcset="./assets/eyecatch-720.jpg 720w, ./assets/eyecatch-1080.jpg 1080w, ./assets/eyecatch.jpg 1440w" sizes="100vw" width="1440" height="810" alt="富山市人口ビューアー。富山市の人口を、みんなで考える。" fetchpriority="high" decoding="async"></h1>
@@ -203,7 +166,7 @@ tbody tr.is-toyama:hover{background:#ffe8cc}
 </div>
 <div class="hero-stats">
 <div class="hero-stat"><span>2025年 富山市</span><b>399,197<small>人</small></b><em>国勢調査・確定値</em></div>
-<div class="hero-stat"><span>2010年からの変化</span><b class="down">▲22,756<small>人</small></b><em>−5.4%</em></div>
+<div class="hero-stat"><span>2010年からの減少率</span><b class="down">−5.4%</b><em>421,953人（2010年）→ 399,197人（2025年）</em></div>
 <div class="hero-stat"><span>47地点中の人口順位</span><b>23<small>位</small></b><em>46道府県の県庁所在地＋東京23区</em></div>
 </div>
 </div>
@@ -249,7 +212,7 @@ tbody tr.is-toyama:hover{background:#ffe8cc}
 <div class="section-head">
 <p class="kicker">02 全国の県庁所在地と比べる</p>
 <h2>富山市は「47地点中23位」。減少率は中央より大きめです</h2>
-<p>46道府県の県庁所在地と東京23区（23区合計）の47地点で比べます。2025年の富山市の人口は399,197人で23位。2010→2025年の変化率は−5.4%で、大きい方から29位です。</p>
+<p>46道府県の県庁所在地と東京23区（23区合計）の47地点で比べます。2025年の富山市の人口は399,197人で23位。2010→2025年の変化率は−5.4%で、減少が大きい順に19位です。</p>
 </div>
 <div class="split">
 <div class="card">
@@ -260,7 +223,7 @@ tbody tr.is-toyama:hover{background:#ffe8cc}
 <div class="side-stats">
 <div class="side-stat highlight"><span>2020→2025年の減少率</span><b id="rank2025">−3.6%</b><small id="rank2025note">減少が大きい順に18番目／47地点</small></div>
 <div class="side-stat"><span>47地点の中央値（2020→2025）</span><b id="median2025">−2.5%</b><small id="median2025note">富山は中央値より1.1ポイント大きい減少</small></div>
-<div class="side-stat"><span>2010→2025年の変化率</span><b id="rank1025">−5.4%</b><small id="rank1025note">大きい方から29番目／47地点</small></div>
+<div class="side-stat"><span>2010→2025年の変化率</span><b id="rank1025">−5.4%</b><small id="rank1025note">減少が大きい順に19番目／47地点（中央値 −3.2%）</small></div>
 <div class="side-stat"><span>2025年の人口順位</span><b id="rankPop">23位</b><small>47地点中。1位は東京23区</small></div>
 </div>
 </div>
@@ -400,16 +363,19 @@ tbody tr.is-toyama:hover{background:#ffe8cc}
 <span class="no">1</span>
 <h3>若い世代は、どこで学び、どこで働くのか</h3>
 <p>15〜24歳の人口は、進学・就職で大きく動きます。大学や仕事の選択肢、戻ってくる道、県外との行き来のしやすさを考える材料になります。</p>
+<a class="q-link" href="./dashboard.html?age=univ">大学の年齢（19〜22歳）を見る →</a><a class="q-link" href="./students.html">大学生と人口の差 →</a>
 </article>
 <article class="question">
 <span class="no">2</span>
 <h3>子どもを育てる環境は、どう変わったか</h3>
 <p>0〜4歳人口は2020→2025年で18.1%減りました。保育、住まい、仕事と家庭の両立、地域のつながりなど、暮らしの変化と重ねて見ると、見えてくるものがあります。</p>
+<a class="q-link" href="./dashboard.html?age=pre">未就学（0〜5歳）を見る →</a>
 </article>
 <article class="question">
 <span class="no">3</span>
 <h3>高齢者は、どこで、どう暮らし続けるのか</h3>
 <p>75歳以上は増えています。住み慣れた地域で暮らし続けられるか、交通・医療・買い物・支え合いをどう保つかは、人口と同じくらい大切な論点です。</p>
+<a class="q-link" href="./dashboard.html?age=w76">76歳以上を見る →</a>
 </article>
 </div>
 <div class="cta">
@@ -483,7 +449,7 @@ tbody tr.is-toyama:hover{background:#ffe8cc}
 
 <details>
 <summary>このページの更新について</summary>
-<p>このページの数値は2026年10月時点のデータです。国勢調査は5年ごと、住民基本台帳は毎月更新されます。データを更新した場合は、<code>node tools/build_landing.mjs</code> でランディングページ用データ（<code>data/landing.js</code>）を再生成し、本文の数値も確認してください。</p>
+<p>このページの数値は2026年10月時点のデータです。国勢調査は5年ごと、住民基本台帳は毎月更新されます。更新の手順は、開発者向けの README に記載しています。</p>
 </details>
 </div>
 </div>
@@ -517,7 +483,7 @@ function init(){
  });
  var toyama=cities.filter(function(x){return x.city==='富山市';})[0];
  var rankPop=cities.filter(function(x){return x.pop2025>toyama.pop2025;}).length+1;
- var rank1025=cities.filter(function(x){return x.chg1025>toyama.chg1025;}).length+1;
+ var rank1025=cities.filter(function(x){return x.chg1025<toyama.chg1025;}).length+1;
  var rank2025=cities.filter(function(x){return x.chg2025<toyama.chg2025;}).length+1;
  var med2025=median(cities.map(function(x){return x.chg2025;}));
  var med1025=median(cities.map(function(x){return x.chg1025;}));
@@ -527,7 +493,7 @@ function init(){
  if(el('median2025'))el('median2025').textContent=pct(med2025);
  if(el('median2025note'))el('median2025note').textContent='富山は中央値より'+Math.abs(toyama.chg2025-med2025).toFixed(1)+'ポイント大きい減少';
  if(el('rank1025'))el('rank1025').textContent=pct(toyama.chg1025);
- if(el('rank1025note'))el('rank1025note').textContent='大きい方から'+rank1025+'番目／47地点（中央値 '+pct(med1025)+'）';
+ if(el('rank1025note'))el('rank1025note').textContent='減少が大きい順に'+rank1025+'番目／47地点（中央値 '+pct(med1025)+'）';
  if(el('rankPop'))el('rankPop').textContent=rankPop+'位';
  if(LANDING_TOYAMA.latestJuki&&el('latestJukiNote')){
   var lj=LANDING_TOYAMA.latestJuki,ld=lj.date.split('-');
@@ -565,7 +531,7 @@ function init(){
 
  var age=LANDING_TOYAMA.age;
  var known=age.map(function(a){return a.v.reduce(function(x,y){return x+y;},0);});
- var ageDefs=[['0〜14歳','#4a90c2'],['15〜64歳','#6b8fa8'],['65〜74歳','#e0a44a'],['75歳以上','#c0504d']];
+ var ageDefs=[['0〜14歳','#4a90c2'],['15〜64歳','#2f8f83'],['65〜74歳','#e0a44a'],['75歳以上','#c0504d']];
  new Chart(el('ageChart'),{
   type:'bar',
   data:{labels:age.map(function(a){return a.year+'年';}),
@@ -623,6 +589,18 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 </script>
 <script>
 (function(){
+ (function(){
+  var links=[].slice.call(document.querySelectorAll('.toc a[href^="#"]'));
+  if(!links.length||typeof IntersectionObserver==='undefined')return;
+  var map={};
+  links.forEach(function(a){var id=a.getAttribute('href').slice(1);if(document.getElementById(id))map[id]=a;});
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){
+   if(!e.isIntersecting||!map[e.target.id])return;
+   links.forEach(function(a){a.removeAttribute('aria-current');});
+   map[e.target.id].setAttribute('aria-current','true');
+  });},{rootMargin:'-40% 0px -55% 0px'});
+  Object.keys(map).forEach(function(id){io.observe(document.getElementById(id));});
+ })();
  function openHash(){
   var h=location.hash.slice(1);
   if(!h)return;

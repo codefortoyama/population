@@ -20,14 +20,17 @@
 
 ## 検証
 
-`tools/tests/README.md` の5本（概要・全順位・全国・データ整合・ランディング）を Node で実行します。
+`node tools/tests/run_all.js` で、`tools/tests/README.md` の5本（概要・全順位・全国・データ整合・ランディング）とUI/UX改善ハーネスを Node で実行します。
+UI/UX改善の計画と受け入れ条件は `tools/tests/uiux/PLAN.md` にあります（`node tools/tests/run_uiux.js` で進捗を確認）。
+
+ダッシュボードの年齢・地域はURLで指定できます（例：`dashboard.html?age=pre`、`dashboard.html?scope=district&key=<地区名>`）。`?tab=overview|rank|national` と組み合わせられます。
 
 ## フォルダ
 
 - `index.html` ランディングページ
 - `dashboard.html` ダッシュボード本体
 - `students.html` 大学生×差
-- `assets/` アイキャッチ画像（`eyecatch.jpg`、OGP用`eyecatch-og.jpg`）
+- `assets/` 共通スタイル（`site.css`）とアイキャッチ画像（`eyecatch.jpg`、OGP用`eyecatch-og.jpg`）
 - `data/` JSON/CSV/JS
 - `docs/` 出典・境界・検証メモ（HTML版とMarkdown原本）
 - `tools/` データ生成・検証スクリプト

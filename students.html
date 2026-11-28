@@ -27,31 +27,24 @@ addEventListener('load',function(){if('requestIdleCallback' in window){requestId
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://codefortoyama.github.io/population/assets/eyecatch-og.jpg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2032%2032'%3E%3Crect%20width='32'%20height='32'%20rx='6'%20fill='%230b3d6b'/%3E%3Ctext%20x='16'%20y='22'%20font-size='16'%20text-anchor='middle'%20fill='%23fff'%20font-family='sans-serif'%3E%E5%AF%8C%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="./assets/site.css">
 <style>
-body{font-family:system-ui,"Hiragino Kaku Gothic ProN",Meiryo,sans-serif;margin:0;background:#f6f8fa;color:#222}
-header{background:#0b3d6b;color:#fff;padding:24px 16px}
-.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
-.tabs a{font-size:1.05em;padding:8px 24px;border:1px solid rgba(255,255,255,.6);border-radius:8px 8px 0 0;background:transparent;color:#fff;text-decoration:none}
-.tabs a:hover{background:rgba(255,255,255,.15)}
-.tabs a[aria-current]{background:#fff;border-color:#fff;color:#0b3d6b;font-weight:700}
-main{max-width:960px;margin:0 auto;padding:16px}
-.card{background:#fff;border-radius:12px;padding:16px;margin:12px 0;box-shadow:0 1px 4px rgba(0,0,0,.08)}
-.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
-.kpi{background:#f6f8fa;border-radius:12px;padding:12px;text-align:center}
-.kpi b{font-size:1.5em;display:block}
-.kpi small{color:#555}
-table{width:100%;border-collapse:collapse;background:#fff;font-size:.88em}
-th,td{border:1px solid #ddd;padding:6px 8px;text-align:right}
-th:nth-child(-n+2),td:nth-child(-n+2){text-align:left}
-th button{all:unset;cursor:pointer;color:#0b3d6b}
-th button:focus-visible{outline:2px solid #0b5cad}
-tr.toyama td{background:#fff3e0;font-weight:bold}
-footer{color:#666;font-size:.9em;padding:24px 16px;text-align:center}
-a{color:#0b5cad}
-select{font-size:1em;padding:6px 10px}
-.ctrl{display:flex;flex-wrap:wrap;gap:16px;align-items:center}
+main.app{max-width:1080px;margin:0 auto;padding:8px 20px 48px}
+main.app .card{margin:16px 0}
+.card h2{margin:0 0 10px;color:var(--navy);font-size:1.3rem}
+.kpis{grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}
+.kpi{text-align:center}
+.ctrl{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
 .tblwrap{overflow-x:auto}
-#prefBox summary{cursor:pointer;font-weight:700;color:#0b3d6b}
+.mt8{margin:8px 0 0}
+.mb8{margin:0 0 8px}
+.small{font-size:.85em}
+.h520{height:520px}
+.sources{font-size:.85em;color:#444}
+.sources h2{font-size:1.1em}
+#prefBox{margin-top:10px}
+#prefBox summary{cursor:pointer;font-weight:700;color:var(--navy)}
+#prefCount{font-weight:400;color:var(--muted)}
 .prefbtns{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
 .prefbtns button{font-size:.85em;padding:4px 10px;border:1px solid #0b5cad;border-radius:14px;background:#fff;color:#0b5cad;cursor:pointer}
 .prefbtns button.on{background:#0b5cad;color:#fff}
@@ -61,12 +54,21 @@ ol li{margin-bottom:6px}
 </style>
 </head>
 <body>
-<header>
+<a class="skip" href="#main">本文へ移動</a>
+<header class="site-header">
+<div class="wrap">
 <h1>富山市人口ビューアー</h1>
-<p>大学生の割合と、国勢・住基の差：46道府県の県庁所在地と東京23区（まとめた値）の47地点で、大学生が多い市ほど国勢調査の人口が住民基本台帳より多くなるかを確かめます。</p>
-<nav class="tabs"><a href="./index.html">人口の概要</a><a href="./dashboard.html">概要</a><a href="./dashboard.html?tab=rank">ランキング</a><a href="./dashboard.html?tab=national">全国 国勢×住基</a><a href="./students.html" aria-current="page">大学生×差</a></nav>
+<p class="lead">大学生の割合と、国勢・住基の差：46道府県の県庁所在地と東京23区（まとめた値）の47地点で、大学生が多い市ほど国勢調査の人口が住民基本台帳より多くなるかを確かめます。</p>
+<nav class="site-nav" aria-label="サイト内の移動">
+<a href="./index.html">ホーム</a>
+<a href="./dashboard.html">町丁・年齢</a>
+<a href="./dashboard.html?tab=rank">ランキング</a>
+<a href="./dashboard.html?tab=national">全国比較</a>
+<a href="./students.html" aria-current="page">大学生×差</a>
+</nav>
+</div>
 </header>
-<main>
+<main id="main" class="app">
 <div class="card">
 <div class="ctrl">
 <label>表示：<select id="selMode">
@@ -93,36 +95,37 @@ ol li{margin-bottom:6px}
 <label id="lblColor"><input type="checkbox" id="chkColor"> 流出通学率で色分け</label>
 <label id="lbl2010" hidden><input type="checkbox" id="chk2010"> 2010年（参考）も含める</label>
 </div>
-<details id="prefBox" style="margin-top:10px"><summary>都道府県で絞り込み <span id="prefCount" style="font-weight:400;color:#555"></span></summary>
+<details id="prefBox"><summary>都道府県で絞り込み <span id="prefCount"></span></summary>
 <div class="prefbtns" id="prefRegions"></div>
 <div class="prefgrid" id="prefGrid"></div>
-<p style="margin:8px 0 0"><label><input type="checkbox" id="chkSubsetStats"> 相関・回帰も選んだ地点だけで計算する（3地点以上）</label></p>
+<p class="mt8"><label><input type="checkbox" id="chkSubsetStats"> 相関・回帰も選んだ地点だけで計算する（3地点以上）</label></p>
 </details>
-<p id="yearNote" style="color:#555;font-size:.85em;margin:8px 0 0"></p>
+<p id="yearNote" class="hint mt8"></p>
 </div>
 
 <div class="card">
+<p class="hint" id="kSummary">相関係数 r は −1〜1 の値で、1 に近いほど「学生が多い市ほど、国勢が住基より多い」という関係が強いことを表します。</p>
 <div class="kpis">
+<div class="kpi"><small>富山市</small><b id="kToyama">-</b><small id="kToyamaNote"></small></div>
 <div class="kpi"><small>相関係数 r</small><b id="kR">-</b><small id="kRnote"></small></div>
 <div class="kpi"><small>決定係数 R²</small><b id="kR2">-</b><small>差のばらつきのうち学生割合で説明できる割合</small></div>
 <div class="kpi"><small>回帰直線の傾き</small><b id="kSlope">-</b><small>学生割合1ポイントあたりの差率</small></div>
 <div class="kpi"><small>学生割合＋流出通学率の R²</small><b id="kR2m">-</b><small id="kR2mNote">2つを組み合わせた重回帰</small></div>
-<div class="kpi"><small>富山市</small><b id="kToyama">-</b><small id="kToyamaNote"></small></div>
 </div>
 </div>
 
 <div class="card">
-<h2 style="margin-top:0">散布図</h2>
-<p id="chartNote" style="color:#555;font-size:.85em;margin:0 0 8px"></p>
-<p id="yearLegend" style="font-size:.85em;margin:0 0 8px" hidden></p>
-<div style="position:relative;height:520px"><canvas id="sc" role="img" aria-label="学生割合と差率の散布図（下の表と同じ値）"></canvas></div>
+<h2>散布図</h2>
+<p id="chartNote" class="hint mb8"></p>
+<p id="yearLegend" class="small mb8" hidden></p>
+<div class="chartbox h520"><canvas id="sc" role="img" aria-label="学生割合と差率の散布図（下の表と同じ値）"></canvas></div>
 </div>
 
 <div class="card">
-<h2 style="margin-top:0">考察</h2>
-<p style="color:#555;font-size:.85em">数値は2020年（差・学生数・通学とも同じ年）、学生は大学＋大学院、通学は20〜24歳で計算。原因は数値の傾向からの<b>推測</b>で、個別には検証していません。</p>
+<h2>考察</h2>
+<p class="hint">数値は2020年（差・学生数・通学とも同じ年）、学生は大学＋大学院、通学は20〜24歳で計算。原因は数値の傾向からの<b>推測</b>で、個別には検証していません。</p>
 <ol>
-<li><b>はっきりした正の相関がある（r＝0.71、R²＝0.50）。</b>学生の割合が1ポイント高い市ほど、差率（国勢が多い度合い）は約1.4ポイント高くなります。国勢と住基の差の半分は、学生の多さで説明できることになります。短大・高専も含めるとr＝0.75、2015年・2025年の差と比べてもr＝0.66・0.62と、どの年でも同じ傾向です。「移動線」表示で見ると、回帰直線の傾きも2015→2020→2025年で1.37→1.36→1.30とほぼ変わらず、学生の多い市ほど国勢が多いという関係は調査ごとに安定しています。</li>
+<li><b>はっきりした正の相関がある（r＝0.70、R²＝0.50）。</b>学生の割合が1ポイント高い市ほど、差率（国勢が多い度合い）は約1.4ポイント高くなります。国勢と住基の差の半分は、学生の多さで説明できることになります。短大・高専も含めるとr＝0.75、2015年・2025年の差と比べてもr＝0.66・0.62と、どの年でも同じ傾向です。「移動線」表示で見ると、回帰直線の傾きも2015→2020→2025年で1.37→1.36→1.30とほぼ変わらず、学生の多い市ほど国勢が多いという関係は調査ごとに安定しています。</li>
 <li><b>横軸も毎回動かすと：若者の多い市ほど国勢が多い関係は毎回あるが、市ごとの「変化」は若者の増減と連動しない。</b>横軸を「20〜24歳人口の割合（各回国勢）」にすると、点は縦横に動きます（2020年の学生割合との相関は0.80で、学生の多さの代わりの目安になります）。2010・2015・2020・2025年のどの回でも相関係数は0.74・0.72・0.73・0.70と強い一方、2015→2025年の各市の動き（横の増減と縦の増減）どうしの相関は0.10とほぼありません。つまり、どの市の国勢が多いかは「若者の多い都市かどうか」という都市の性格でおおむね決まり、回ごとの上下は若者の増減以外（調査の回収状況など）で動いていると考えられます。回帰直線の傾きも1.81→1.69→1.53→1.44と少しずつ緩くなっています。なお福島市は差率が+3.1%（2015年）から+1.3%（2025年）へ縮んでおり、避難者の帰還や住民票の移動が進んだとすれば5.の見立てと合います（未検証）。</li>
 <li><b>直線より上：学生が他県から集まる「地方の中心都市」。</b>福岡（回帰直線より+2.0ポイント）、岡山（+1.1）、仙台（+1.0）、金沢（+0.7）・京都（+0.5）は、学生の割合から予想されるよりさらに国勢が多くなっています。東京23区（学生割合3.0%、+0.5）もこの側で、23区内の学校に通う20〜24歳の61%は23区の外から通ってきます。周りの県から一人暮らしで進学してくる学生が多く、住民票を移さない人の割合も高いためと考えられます。</li>
 <li><b>直線より下：大都市圏の中や隣にある市。</b>奈良（−1.9）・岐阜（−1.8）、和歌山（−1.7）、さいたま（−1.1）、神戸（−1.1）・千葉（−0.9）、大津（−0.9）、横浜（−0.7）は、学生の割合が高いわりに差が小さいか、マイナスです。これらの市の学生は実家から通う人が多く住民票と住む場所が一致しやすいこと、逆に地元の若者が大阪・名古屋・東京へ出て住民票を残していくことが重なっていると考えられます。</li>
@@ -135,13 +138,13 @@ ol li{margin-bottom:6px}
 </div>
 
 <div class="card">
-<h2 style="margin-top:0">一覧</h2>
-<p id="tblNote" style="color:#555;font-size:.85em;margin:0 0 8px"></p>
-<div class="tblwrap"><table id="tbl"><caption style="text-align:left;font-size:.95em;color:#555;padding:4px 0">学生割合・通学率と国勢・住基の差（散布図と同じ値）</caption><thead><tr></tr></thead><tbody></tbody></table></div>
+<h2>一覧</h2>
+<p id="tblNote" class="hint mb8"></p>
+<div class="tblwrap"><table id="tbl"><caption>学生割合・通学率と国勢・住基の差（散布図と同じ値）</caption><thead><tr></tr></thead><tbody></tbody></table></div>
 </div>
 
-<div class="card" style="font-size:.85em;color:#444">
-<h2 style="margin-top:0;font-size:1.1em">出典・作り方</h2>
+<div class="card sources">
+<h2>出典・作り方</h2>
 <ul>
 <li>学生数：総務省統計局「令和2年国勢調査 就業状態等基本集計」第15-3表「男女，在学学校・未就学の種類別人口」（e-Stat <code>statInfId=000032201235</code>）。大学・大学院・短大・高専の在学者数（常住地ベース）。</li>
 <li>国勢・住基の人口：全国タブと同じ。国勢＝各年10月1日。住基は2015・2020・2025年が<b>各市公式サイトの9月末・10月1日（収集データ）</b>で、同時点の値がない秋田・山形・高松（2015・2020年は和歌山も）は翌年1月1日。2010年のみ2011年3月31日で、当時の住基は日本人のみ。学生割合の分母は2020年国勢人口。</li>
@@ -153,7 +156,7 @@ ol li{margin-bottom:6px}
 </ul>
 </div>
 </main>
-<footer><a href="./index.html">人口の概要</a> ／ <a href="./index.html#notes">使い方・注意事項</a><br>Copyright EvoLiNQ / Code for Toyama</footer>
+<footer class="footer"><div class="wrap"><p>Copyright EvoLiNQ / Code for Toyama</p><nav aria-label="フッター"><a href="./index.html">ホーム</a> ／ <a href="./index.html#notes">使い方・注意事項</a> ／ <a href="./docs/SOURCES.html">出典</a></nav></div></footer>
 <script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" integrity="sha384-9nhczxUqK87bcKHh20fSQcTGD4qq5GhayNYSYWqwBkINBhOfQLg/P5HG5lF1urn4" crossorigin="anonymous"></script>
 <script defer src="./data/students.js"></script>
 <script>
@@ -214,9 +217,11 @@ function build(){
 }
 // 流出通学率の色（薄い青→濃い紺）
 function outColor(v){var t=Math.max(0,Math.min(1,v/80));var c0=[198,219,239],c1=[8,48,107];return 'rgb('+c0.map(function(c,i){return Math.round(c+(c1[i]-c)*t);}).join(',')+')';}
-function cityLabels(pts,elOf){return {id:'cityLabels',afterDatasetsDraw:function(c){
+// ラベルは富山市と、回帰直線から離れた12市だけ描く（重なり防止）。ほかはカーソルを合わせると出る
+function labelSet(pts,yi){var s={};pts.map(function(p,i){return [Math.abs(p.res[yi]),i];}).sort(function(a,b){return b[0]-a[0];}).slice(0,12).forEach(function(a){s[a[1]]=true;});return s;}
+function cityLabels(pts,elOf,yi){var keep=labelSet(pts,yi);return {id:'cityLabels',afterDatasetsDraw:function(c){
  var ctx=c.ctx;ctx.save();ctx.font='10px system-ui,sans-serif';
- pts.forEach(function(p,i){var el=elOf(c,i);if(!el)return;ctx.fillStyle=p.city==='富山市'?'#c0600f':'#555';ctx.fillText(p.city.replace(/市$/,''),el.x+5,el.y-4);});
+ pts.forEach(function(p,i){if(p.city!=='富山市'&&!keep[i])return;var el=elOf(c,i);if(!el)return;ctx.fillStyle=p.city==='富山市'?'#c0600f':'#555';ctx.fillText(p.city.replace(/市$/,''),el.x+5,el.y-4);});
  ctx.restore();}};}
 function axes(xk,ytext,yr){return {x:{type:'linear',title:{display:true,text:yr?XDEF[xk].axis.replace('各回国勢',yr+'国勢'):XDEF[xk].axis}},y:{title:{display:true,text:ytext},grid:{color:function(c){return c.tick.value===0?'#888':'#eee';}}}};}
 function drawChart(data,opts,plugin){if(chart)chart.destroy();chart=null;if(window.Chart)chart=new Chart($('sc'),{data:data,options:opts,plugins:[plugin]});}
@@ -240,7 +245,7 @@ function renderOne(d){
  $('kR2m').textContent=g.r2m.toFixed(2);
  $('kR2mNote').textContent='他県への流出に絞ると '+g.r2mp.toFixed(2)+'（学生割合のみは '+g.r2s.toFixed(2)+'）';
  toyamaKpi(t,function(){return f2(t.ys[y])+'%';},function(){return X.label+' '+t.x.toFixed(2)+'%・残差 '+f2(t.res[y]);});
- $('chartNote').innerHTML='横軸＝'+esc(X.axis)+'、縦軸＝差率（国勢−住基）÷国勢。点にカーソルを合わせると市名と値が出ます。<span style="color:#e67e22">●</span>富山市、灰色の破線＝回帰直線。'+(colored?'<br>点の色＝流出通学率（薄い＝市内の学校に通う人が多い／濃い＝市外へ通う人が多い）。':'');
+ $('chartNote').innerHTML='横軸＝'+esc(X.axis)+'、縦軸＝差率（国勢−住基）÷国勢。点にカーソルを合わせると市名と値が出ます（市名の表示は富山市と、直線から離れた12市のみ）。<span style="color:#e67e22">●</span>富山市、灰色の破線＝回帰直線。'+(colored?'<br>点の色＝流出通学率（薄い＝市内の学校に通う人が多い／濃い＝市外へ通う人が多い）。':'');
  var xs=pts.map(function(p){return p.x;}),pad=(Math.max.apply(null,xs)-Math.min.apply(null,xs))*0.04,x0=Math.min.apply(null,xs)-pad,x1=Math.max.apply(null,xs)+pad;
  drawChart({datasets:[
   {type:'scatter',data:pts.map(function(p){return {x:p.x,y:p.ys[y]};}),
@@ -251,7 +256,7 @@ function renderOne(d){
  ]},{responsive:true,maintainAspectRatio:false,animation:false,
   plugins:{legend:{display:false},tooltip:{filter:function(i){return i.datasetIndex===0;},callbacks:{label:function(c){var p=pts[c.dataIndex];return p.city+'：差率 '+f2(p.ys[y])+'%／学生 '+pct(p.share)+'・20〜24歳 '+pct(p.ya[y])+'・流出 '+pct(p.out)+'・流入 '+pct(p['in'])+'（残差 '+f2(p.res[y])+'）';}}}},
   scales:axes(xk,'差率 (国勢−住基)÷国勢（%、'+YEARS[y]+'年）',X.moving?YEARS[y]+'年':'')},
-  cityLabels(pts,function(c,i){return c.getDatasetMeta(0).data[i];}));
+  cityLabels(pts,function(c,i){return c.getDatasetMeta(0).data[i];},y));
  $('tblNote').textContent='見出しをクリックで並べ替え。残差＝実際の差率−回帰直線（横軸：'+X.label+'）からの予測値。流出・流入は20〜24歳の通学者（2020年）。';
  if(!/^(pref|city|pop|stu|share|ya|out|in|y|res)$/.test(sortKey)){sortKey='share';sortDesc=true;}
  setHead([['pref','県'],['city','市'],['pop','人口2020'],['stu','学生数'],['share','学生割合'],['ya','20〜24歳割合'+YEARS[y]],['out','流出通学率'],['in','流入通学率'],['y','差率'],['res','残差']]);
@@ -286,7 +291,7 @@ function renderPath(d){
   interaction:{mode:'nearest',intersect:true},
   plugins:{legend:{display:false},tooltip:{filter:function(i){return !i.dataset.reg;},callbacks:{label:function(c){var p=pts[c.datasetIndex],i=c.raw.yi;return p.city+' '+YEARS[i]+'年：差率 '+f2(p.ys[i])+'%（'+X.label+' '+p.xi[i].toFixed(2)+'%）';}}}},
   scales:axes(xk,'差率 (国勢−住基)÷国勢（%）')},
-  cityLabels(pts,function(c,i){var m=c.getDatasetMeta(i).data;return m[m.length-1];}));
+  cityLabels(pts,function(c,i){var m=c.getDatasetMeta(i).data;return m[m.length-1];},last));
  $('tblNote').textContent='見出しをクリックで並べ替え。変化＝'+YEARS[first]+'年→'+YEARS[last]+'年の差率の増減（ポイント）。';
  if(!/^(pref|city|x|chg|y\d)$/.test(sortKey)||(sortKey[0]==='y'&&yrs.indexOf(+sortKey[1])<0)){sortKey='chg';sortDesc=true;}
  var tablePts=pts.map(function(p){return Object.assign({},p,{x:p.xi[last]});});

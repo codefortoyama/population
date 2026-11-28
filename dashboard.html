@@ -28,62 +28,78 @@ addEventListener('load',function(){if('requestIdleCallback' in window){requestId
 <meta name="twitter:image" content="https://codefortoyama.github.io/population/assets/eyecatch-og.jpg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2032%2032'%3E%3Crect%20width='32'%20height='32'%20rx='6'%20fill='%230b3d6b'/%3E%3Ctext%20x='16'%20y='22'%20font-size='16'%20text-anchor='middle'%20fill='%23fff'%20font-family='sans-serif'%3E%E5%AF%8C%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="./assets/site.css">
 <style>
-body{font-family:system-ui,"Hiragino Kaku Gothic ProN",Meiryo,sans-serif;margin:0;background:#f6f8fa;color:#222}
-header{background:#0b3d6b;color:#fff;padding:24px 16px}
-main{max-width:960px;margin:0 auto;padding:16px}
-.card{background:#fff;border-radius:12px;padding:16px;margin:12px 0;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+main.app{max-width:1080px;margin:0 auto;padding:8px 20px 48px}
+main.app .card{margin:16px 0}
+.card--focus{border:2px solid var(--navy)}
+.card h2{margin:0 0 10px;color:var(--navy);font-size:1.3rem}
+.kpis{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.ml{margin-left:8px}
+.ml2{margin-left:12px}
+.row{margin-top:12px}
+.row--sm{margin-top:8px}
+.input-town{margin-top:8px;width:min(320px,80%)}
+.h260{height:260px}
+.h320{height:320px}
+.h420{height:420px}
+.h520{height:520px}
+.warn{background:#fff8e1;border-left:6px solid #f0a000;padding:12px 16px;border-radius:8px}
+.warn--danger{border-left-color:var(--census-more)}
+.noteLink{background:#eef4fb;border-left:6px solid #0b5cad;padding:10px 14px;border-radius:8px;margin:12px 0;font-size:.95em}
+#tbl thead th{padding:10px 12px}
+#tbl th:first-child,#tbl td:first-child{position:sticky;left:0;background:#fff;box-shadow:1px 0 0 var(--line)}
+#tbl thead th:first-child{z-index:3;background:#eaf1f7}
+#tbl th:nth-child(2),#tbl td:nth-child(2){text-align:right}
+#tbl th:last-child,#tbl td:last-child{text-align:left}
+#natComment{margin-top:16px;border-top:1px solid var(--line);padding-top:8px;line-height:1.7}
+#natComment h3{margin:8px 0}
 /* 全国タブは横幅いっぱい（左右の余白を最小に）。説明文だけは読みやすい幅に保つ */
-body.wide main{max-width:none;padding:4px 2px}
+body.wide main.app{max-width:none;padding:4px 12px}
 body.wide #viewNational .card{padding:8px 4px;margin:4px 0;border-radius:0}
 body.wide #viewNational .card>h2,body.wide #viewNational .card>p,body.wide #natComment{max-width:960px;margin-left:4px;margin-right:4px}
 body.wide .natgrid{gap:6px}
-.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
-.kpi{background:#fff;border-radius:12px;padding:16px;text-align:center}
-.kpi b{font-size:1.6em;display:block}
-.warn{background:#fff8e1;border-left:6px solid #f0a000;padding:12px 16px;border-radius:8px}
-table{width:100%;border-collapse:collapse;background:#fff;font-size:.9em}
-th,td{border:1px solid #ddd;padding:8px;text-align:right}
-th:first-child,td:first-child,td:last-child{text-align:left}
-footer{color:#666;font-size:.9em;padding:24px 16px;text-align:center}
-a{color:#0b5cad}
-select{font-size:1.05em;padding:6px 10px}
-.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
-.tabs button,.tabs a{font-size:1.05em;text-decoration:none;font-family:inherit;padding:8px 24px;border:1px solid rgba(255,255,255,.6);border-radius:8px 8px 0 0;background:transparent;color:#fff;cursor:pointer}
-.tabs button:hover,.tabs a:hover{background:rgba(255,255,255,.15)}
-.tabs button.active{background:#fff;border-color:#fff;color:#0b3d6b;font-weight:700}
-a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #f0a000;outline-offset:2px}
-.skip{position:absolute;left:-9999px;top:0;background:#fff;color:#0b3d6b;padding:8px 16px;z-index:100}
-.skip:focus{left:0}
-.noteLink{background:#eef4fb;border-left:6px solid #0b5cad;padding:10px 14px;border-radius:8px;margin:12px 0;font-size:.95em}
-details.warn>summary{list-style:none}
-details.warn>summary::-webkit-details-marker{display:none}
-details.warn>summary::before{content:"▶ ";font-size:.85em}
-details.warn[open]>summary::before{content:"▼ "}
+.prefbtns{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.prefbtns button{font:inherit;font-size:.85em;padding:4px 12px;border:1px solid #0b5cad;border-radius:14px;background:#fff;color:#0b5cad;cursor:pointer}
+.prefbtns button.on,.prefbtns button[aria-pressed="true"]{background:#0b5cad;color:#fff}
+.fulltable,details.more{margin-top:10px}
+.fulltable summary,details.more summary{cursor:pointer;font-weight:700;color:var(--navy)}
+.rank-table thead th{padding:10px 12px}
+.rank-table td:nth-child(2),.rank-table td:last-child,.rank-table th:nth-child(2),.rank-table th:last-child{text-align:left}
 .natgrid{display:flex;gap:10px;overflow-x:auto;padding-bottom:8px;scroll-snap-type:x proximity}
 .natgrid:focus-visible{outline:2px solid #0b5cad;outline-offset:2px}
 .natcell{flex:0 0 172px;background:#fff;border:1px solid #ddd;border-radius:8px;padding:8px;scroll-snap-align:start}
 .natcell[hidden]{display:none}
 .natcell h4 label{cursor:pointer}
 .natcell h4{margin:0 0 4px;font-size:.82em;color:#0b3d6b;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.natcell .sub{font-size:.7em;color:#555;line-height:1.4}
+.natcell .sub{font-size:.78em;color:#555;line-height:1.4}
 .natcell .sub .dt{color:#999;margin-left:3px}
 .natcell svg{display:block;margin:2px 0}
 </style>
 </head>
 <body>
-<a class="skip" href="#viewOverview">本文へ移動</a>
-<header>
+<a class="skip" href="#main">本文へ移動</a>
+<header class="site-header">
+<div class="wrap">
 <h1>富山市人口ビューアー</h1>
-<p>年齢×地域のAND検索＋全国比較（v2.3）</p>
-<nav class="tabs"><a href="./index.html">人口の概要</a><button id="tabOverview" class="active">概要</button><button id="tabRank">ランキング</button><button id="tabNational">全国 国勢×住基</button><a href="./students.html">大学生×差</a></nav>
+<p class="lead">年齢や町を選んで、国勢調査と住民基本台帳の人数を比べます。</p>
+<nav class="site-nav" aria-label="サイト内の移動">
+<a href="./index.html">ホーム</a>
+<span class="site-tabs" role="tablist" aria-label="ダッシュボードの表示">
+<button type="button" id="tabOverview" role="tab" aria-selected="true" aria-controls="viewOverview" class="active">町丁・年齢</button>
+<button type="button" id="tabRank" role="tab" aria-selected="false" aria-controls="viewRank">ランキング</button>
+<button type="button" id="tabNational" role="tab" aria-selected="false" aria-controls="viewNational">全国比較</button>
+</span>
+<a href="./students.html">大学生×差</a>
+</nav>
+</div>
 </header>
-<main>
-<div id="viewOverview">
-<div class="card" style="border:2px solid #0b3d6b">
+<main id="main" class="app">
+<div id="viewOverview" role="tabpanel" aria-labelledby="tabOverview">
+<div class="card card--focus">
 <div>
 <label for="ageFilter"><b>年齢:</b></label>
-<select id="ageFilter" style="margin-left:8px">
+<select id="ageFilter" class="ml">
 <optgroup label="合計・3区分">
 <option value="all">全年齢</option>
 <option value="a0">0〜14歳</option>
@@ -104,43 +120,45 @@ details.warn[open]>summary::before{content:"▼ "}
 <optgroup label="5歳階級" id="g5"></optgroup>
 </select>
 </div>
-<div style="margin-top:12px">
+<div class="row">
 <b>地域:</b>
-<label style="margin-left:8px"><input type="radio" name="scopeKind" value="city" checked> 全市</label>
-<label style="margin-left:8px"><input type="radio" name="scopeKind" value="town"> 町丁別</label>
-<label style="margin-left:8px"><input type="radio" name="scopeKind" value="oaza"> 町名集約</label>
-<label style="margin-left:8px"><input type="radio" name="scopeKind" value="district"> 地区（大字）集約</label>
+<label class="ml"><input type="radio" name="scopeKind" value="city" checked> 全市</label>
+<label class="ml"><input type="radio" name="scopeKind" value="town"> 町丁別</label>
+<label class="ml"><input type="radio" name="scopeKind" value="oaza"> 町名集約</label>
+<label class="ml"><input type="radio" name="scopeKind" value="district"> 地区（大字）集約</label>
 <br>
-<input id="townSearch" list="townList" aria-label="町名検索" placeholder="町名を入力（例：総曲輪・山室）" style="font-size:1.05em;padding:6px 10px;margin-top:8px;width:min(320px,80%)" disabled>
+<input id="townSearch" list="townList" aria-label="町名検索" placeholder="町名を入力（例：総曲輪・山室）" class="input-town" disabled>
 <datalist id="townList"></datalist>
-<button id="townGo" style="font-size:1.05em;padding:6px 12px;margin-left:8px" disabled>表示</button>
-<button id="townClear" style="font-size:1.05em;padding:6px 12px;margin-left:8px">全市に戻す</button>
+<button id="townGo" class="btn-sm ml" disabled>表示</button>
+<button id="townClear" class="btn-sm ml">全市に戻す</button>
 </div>
-<div id="scopeNote" style="margin-top:8px;color:#555">全市表示中：国勢と住基の差を表示します。</div>
+<div id="scopeNote" class="hint row--sm">全市表示中：国勢と住基の差を表示します。</div>
 </div>
-<div class="warn" id="warnDyn" style="display:none;border-left-color:#c0392b"></div>
+<div class="warn warn--danger" id="warnDyn" style="display:none"></div>
 <p class="noteLink"><b>使い方・出典・注意事項</b>は<a href="./index.html#notes">ランディングページにまとめました</a>。このダッシュボードは、年齢と地域を組み合わせて国勢調査と住民基本台帳を比べるためのツールです。</p>
 
 <div class="kpis">
 <div class="kpi"><span id="kCensusLabel">国勢（全年齢・全市）</span><b id="kCensus">399,197人</b><small id="kCensusDate">2025-10-01</small></div>
 <div class="kpi"><span id="kJukiLabel">住基（全年齢・全市）</span><b id="kJuki">402,015人</b><small id="kJukiDate">2025-09-30</small></div>
-<div class="kpi"><span id="kDiffLabel">差（全年齢・全市）</span><b id="kDiff">2,818人</b><small id="kDiffDate">2025-10-01／09-30</small></div>
+<div class="kpi"><span id="kDiffLabel">差（全年齢・全市）国勢−住基</span><b id="kDiff">-2,818人</b><small id="kDiffDate">2025-10-01／09-30</small></div>
 </div>
 
 <div class="card">
 <h2>推移グラフ</h2>
-<div style="position:relative;height:320px"><canvas id="trend" role="img" aria-label="国勢と住基の推移グラフ（データ表と同じ値）"></canvas></div>
+<p id="trendSub" class="hint"></p>
+<div class="chartbox h320"><canvas id="trend" role="img" aria-label="国勢と住基の推移グラフ（データ表と同じ値）"></canvas></div>
 </div>
 
 <div class="card">
-<h2>差グラフ（住基−国勢）</h2>
-<div style="position:relative;height:260px"><canvas id="diff" role="img" aria-label="差グラフ（データ表と同じ値）"></canvas></div>
+<h2>差グラフ（国勢−住基）</h2>
+<p id="diffSub" class="hint"></p>
+<div class="chartbox h260"><canvas id="diff" role="img" aria-label="差グラフ（データ表と同じ値）"></canvas></div>
 </div>
 
 <div class="card">
 <h2>データ表</h2>
-<div style="overflow-x:auto">
-<table id="tbl"><caption style="text-align:left;font-size:.95em;color:#555;padding:4px 0">国勢調査と住民基本台帳の人口比較（年齢・地域の選択に連動）</caption><thead><tr><th scope="col">基準日</th><th scope="col">国勢計</th><th scope="col">国勢男</th><th scope="col">国勢女</th><th scope="col">住基計</th><th scope="col">住基男</th><th scope="col">住基女</th><th scope="col">差計</th><th scope="col">差男</th><th scope="col">差女</th><th scope="col">備考</th></tr></thead><tbody></tbody></table>
+<div class="scroll-x">
+<table id="tbl"><caption>国勢調査と住民基本台帳の人口比較（年齢・地域の選択に連動）</caption><thead><tr><th scope="col">基準日</th><th scope="col">国勢計</th><th scope="col">国勢男</th><th scope="col">国勢女</th><th scope="col">住基計</th><th scope="col">住基男</th><th scope="col">住基女</th><th scope="col">差計</th><th scope="col">差男</th><th scope="col">差女</th><th scope="col">備考</th></tr></thead><tbody></tbody></table>
 </div>
 <p><a href="./data/toyama_census_vs_juki.json">JSON（5歳階級つき）</a> / <a href="./data/toyama_census_vs_juki.csv">CSV（合計）</a></p>
 </div>
@@ -150,71 +168,74 @@ details.warn[open]>summary::before{content:"▼ "}
 <p>国勢調査（総務省統計局・<a href="https://www.e-stat.go.jp/">e-Stat</a>）と住民基本台帳（富山市オープンデータ・CC-BY）を使用しています。基準日、年齢不詳の扱い、区域ずれ、学校区分の近似など、読むときの注意は<a href="./index.html#notes">ランディングページの「データの注意書き」</a>にまとめました。個別の出典と検証結果は<a href="./docs/SOURCES.html">出典一覧</a>、境界の対応は<a href="./docs/boundary-notes.html">境界不一致の対応メモ</a>、区域ずれの説明は<a href="./docs/boundary.html">区域ずれについて</a>をご覧ください。</p>
 </div>
 </div>
-<div id="viewRank" style="display:none">
+<div id="viewRank" role="tabpanel" aria-labelledby="tabRank" style="display:none">
 <div class="card">
-<h2>差ランキング（国勢10月 vs 住基9月）</h2>
-<p>年齢系は年齢順・全件、町丁系は差の絶対値順の上位20位までをグラフ表示します。「区域ずれ?」の表示・除外を切り替えできます（除外時も上位20位まで）。「詳しく見る」で別タブに表を出力します。国勢・住基ともにあるもののみ集計。（注：調整＝親区域から子区域分を除算、区域ずれ?＝国勢と区域がずれている可能性、※＝一部に境界注記あり。詳しくは <a href="./docs/boundary.html">区域ずれの説明</a>／<a href="./docs/boundary_candidates.csv">候補一覧</a>。データの注意は<a href="./index.html#notes">ランディングページ</a>）</p>
+<h2>差ランキング（国勢10月−住基9月）</h2>
+<p>年齢別・町丁別に、国勢と住基の差（国勢−住基）を並べます。町丁系は差の大きい上位20位を表示します。</p>
+<details class="more"><summary>見方と用語</summary><p>年齢系は年齢順・全件、町丁系は差の絶対値順の上位20位までをグラフ表示します。「区域ずれ?」の表示・除外を切り替えできます（除外時も上位20位まで）。各グラフの「全件の表を見る」で全件の表を開けます。国勢・住基ともにあるもののみ集計。（注：調整＝親区域から子区域分を除算、区域ずれ?＝国勢と区域がずれている可能性、※＝一部に境界注記あり。詳しくは <a href="./docs/boundary.html">区域ずれの説明</a>／<a href="./docs/boundary_candidates.csv">候補一覧</a>。データの注意は<a href="./index.html#notes">ランディングページ</a>）</p></details>
 <div>
 <label for="rankYear"><b>対象年（年齢グループ用）:</b></label>
-<select id="rankYear" style="margin-left:8px;font-size:1.05em;padding:6px 10px">
+<select id="rankYear" class="ml">
 <option value="2025">2025年</option>
 <option value="2020">2020年</option>
 <option value="2015">2015年</option>
 <option value="2010">2010年</option>
 </select>
-<span style="margin-left:12px;color:#555">町丁・町名・地区は国勢町丁データが2020年のみのため2020年表示（2025年の町丁別国勢は未公表）。2025年の年齢系は国勢2025-10と住基2025年9月末で比較。</span>
+<span class="hint ml2">町丁・町名・地区は国勢町丁データが2020年のみのため2020年表示（2025年の町丁別国勢は未公表）。2025年の年齢系は国勢2025-10と住基2025年9月末で比較。</span>
 </div>
-<div style="margin-top:8px">
+<div class="row--sm">
 <label><input type="checkbox" id="rankSus" checked> 区域ずれ?（区域がずれている可能性がある町）を含める</label>
-<span id="rankSusNote" style="margin-left:8px;color:#555"></span>
+<span id="rankSusNote" class="hint ml"></span>
 </div>
 </div>
-<div class="card" style="overflow-x:auto">
-<h3>年齢（5歳階級） <span id="rankCount-age" style="font-size:.8em;color:#555;font-weight:400"></span></h3>
-<div style="position:relative;height:520px"><canvas id="rankChart-age" role="img" aria-label="年齢別の差ランキンググラフ"></canvas></div>
-<p><button data-rank="age" style="font-size:1em;padding:6px 16px">詳しく見る</button></p>
+<div class="card scroll-x">
+<h3>年齢（5歳階級） <span id="rankCount-age" class="count"></span></h3>
+<div class="chartbox h520"><canvas id="rankChart-age" role="img" aria-label="年齢別の差ランキンググラフ"></canvas></div>
+<details class="fulltable" id="rankDetails-age" data-rank="age"><summary>全件の表を見る</summary><div id="rankFull-age"></div></details>
 </div>
-<div class="card" style="overflow-x:auto">
-<h3>年齢と性別 <span id="rankCount-agesex" style="font-size:.8em;color:#555;font-weight:400"></span></h3>
-<div style="position:relative;height:420px"><canvas id="rankChart-agesex" role="img" aria-label="年齢と性別の差ランキンググラフ"></canvas></div>
-<p><button data-rank="agesex" style="font-size:1em;padding:6px 16px">詳しく見る</button></p>
+<div class="card scroll-x">
+<h3>年齢と性別 <span id="rankCount-agesex" class="count"></span></h3>
+<div class="chartbox h420"><canvas id="rankChart-agesex" role="img" aria-label="年齢と性別の差ランキンググラフ"></canvas></div>
+<details class="fulltable" id="rankDetails-agesex" data-rank="agesex"><summary>全件の表を見る</summary><div id="rankFull-agesex"></div></details>
 </div>
-<div class="card" style="overflow-x:auto">
-<h3>ライフステージ・男女別 <span id="rankCount-lifesex" style="font-size:.8em;color:#555;font-weight:400"></span></h3>
-<div style="position:relative;height:320px"><canvas id="rankChart-lifesex" role="img" aria-label="ライフステージ男女別の差ランキンググラフ"></canvas></div>
-<p><button data-rank="lifesex" style="font-size:1em;padding:6px 16px">詳しく見る</button></p>
+<div class="card scroll-x">
+<h3>ライフステージ・男女別 <span id="rankCount-lifesex" class="count"></span></h3>
+<div class="chartbox h320"><canvas id="rankChart-lifesex" role="img" aria-label="ライフステージ男女別の差ランキンググラフ"></canvas></div>
+<details class="fulltable" id="rankDetails-lifesex" data-rank="lifesex"><summary>全件の表を見る</summary><div id="rankFull-lifesex"></div></details>
 </div>
-<div class="card" style="overflow-x:auto">
-<h3>町丁別（2020年） <span id="rankCount-town" style="font-size:.8em;color:#555;font-weight:400"></span></h3>
-<div style="position:relative;height:420px"><canvas id="rankChart-town" role="img" aria-label="町丁別の差ランキンググラフ"></canvas></div>
-<p><button data-rank="town" style="font-size:1em;padding:6px 16px">詳しく見る</button></p>
+<div class="card scroll-x">
+<h3>町丁別（2020年） <span id="rankCount-town" class="count"></span></h3>
+<div class="chartbox h420"><canvas id="rankChart-town" role="img" aria-label="町丁別の差ランキンググラフ"></canvas></div>
+<details class="fulltable" id="rankDetails-town" data-rank="town"><summary>全件の表を見る</summary><div id="rankFull-town"></div></details>
 </div>
-<div class="card" style="overflow-x:auto">
-<h3>町名集約（2020年） <span id="rankCount-oaza" style="font-size:.8em;color:#555;font-weight:400"></span></h3>
-<div style="position:relative;height:420px"><canvas id="rankChart-oaza" role="img" aria-label="町名集約の差ランキンググラフ"></canvas></div>
-<p><button data-rank="oaza" style="font-size:1em;padding:6px 16px">詳しく見る</button></p>
+<div class="card scroll-x">
+<h3>町名集約（2020年） <span id="rankCount-oaza" class="count"></span></h3>
+<div class="chartbox h420"><canvas id="rankChart-oaza" role="img" aria-label="町名集約の差ランキンググラフ"></canvas></div>
+<details class="fulltable" id="rankDetails-oaza" data-rank="oaza"><summary>全件の表を見る</summary><div id="rankFull-oaza"></div></details>
 </div>
-<div class="card" style="overflow-x:auto">
-<h3>地区（大字）集約（2020年） <span id="rankCount-district" style="font-size:.8em;color:#555;font-weight:400"></span></h3>
-<div style="position:relative;height:420px"><canvas id="rankChart-district" role="img" aria-label="地区集約の差ランキンググラフ"></canvas></div>
-<p><button data-rank="district" style="font-size:1em;padding:6px 16px">詳しく見る</button></p>
+<div class="card scroll-x">
+<h3>地区（大字）集約（2020年） <span id="rankCount-district" class="count"></span></h3>
+<div class="chartbox h420"><canvas id="rankChart-district" role="img" aria-label="地区集約の差ランキンググラフ"></canvas></div>
+<details class="fulltable" id="rankDetails-district" data-rank="district"><summary>全件の表を見る</summary><div id="rankFull-district"></div></details>
 </div>
 </div>
-<div id="viewNational" style="display:none">
+<div id="viewNational" role="tabpanel" aria-labelledby="tabNational" style="display:none">
 <div class="card">
 <h2>全国 国勢調査 × 住民基本台帳の差異</h2>
-<p>46道府県の県庁所在地と<b>東京23区</b>（23区をまとめた値）の47地点で、<b>国勢調査と住民基本台帳にどのくらい差があるか</b>を見るグラフです。各年の国勢調査（10月1日）と住民基本台帳の差（国勢−住基）を県別に表示します。差が正＝国勢が多い、負＝住基が多い。<b>2015・2020・2025年は、国勢に最も近い時点の住基値</b>（各市が公表する9月末または10月1日現在。同時点の公表がない秋田市・山形市・高松市、2015・2020年の和歌山市は翌年1月1日）を使っています。<b>2010年のみ2011年3月31日</b>で、当時の住基は日本人のみです。</p>
-<p><b>スケールは既定で全期間共通</b>（表示中の都市と全年で1つの倍率）なので、絞り込みや東京23区の除外に合わせて自動的に拡大し、年をまたいで棒の長さを比較できます。<b>「年ごと」</b>は各年の最大に合わせて拡大して見やすくなりますが、同じ都市の棒の高さを年どうしで比べられません（数値は各棒の下に表示）。<b>「東京23区をスケールから除外」</b>は、東京の棒を残したままスケール計算だけから外します。上限を超える棒は▲で切って表示し、正確な値は各棒の下とツールチップに残します。</p>
-<p style="background:#eef4fb;border-left:6px solid #0b5cad;padding:10px 14px;border-radius:8px"><b>基準日・出典・読み方の注意</b>は<a href="./index.html#notes-national">ランディングページにまとめました</a>。</p>
-<p role="radiogroup" aria-label="表示単位"><label><input type="radio" name="natMode" value="abs" checked> 人数</label> <label style="margin-left:12px"><input type="radio" name="natMode" value="pct"> 国勢人口比（%）</label></p>
-<p id="natScale" style="color:#555;font-size:.85em;margin:4px 0"></p>
-<p style="margin:4px 0"><label>スケール: <select id="natScaleMode"><option value="year">年ごと</option><option value="all" selected>全期間共通</option></select></label> <label style="margin-left:12px"><input type="checkbox" id="natNoTokyo"> 東京23区をスケールから除外</label> <button id="natFilterBtn" type="button" style="margin-left:12px">選択した県で絞り込み</button> <button id="natClearBtn" type="button" style="margin-left:6px">絞り込み解除</button> <span id="natFilterMsg" role="status" style="color:#555;font-size:.85em;margin-left:8px"></span></p>
-<p style="color:#555;font-size:.85em;margin:4px 0">← 横にスクロールして47地点を比較（北から南の順）。県名のチェックで選んで絞り込めます。棒の右の小さい数字は住基の基準日（月/日）です →</p>
+<p>46道府県の県庁所在地と東京23区の47地点について、国勢調査と住民基本台帳の差（国勢−住基）を年ごとに見ます。正＝国勢が多い、負＝住基が多い。</p>
+<details class="more"><summary>基準日・スケールの詳しい説明</summary><p>46道府県の県庁所在地と<b>東京23区</b>（23区をまとめた値）の47地点で、<b>国勢調査と住民基本台帳にどのくらい差があるか</b>を見るグラフです。各年の国勢調査（10月1日）と住民基本台帳の差（国勢−住基）を県別に表示します。差が正＝国勢が多い、負＝住基が多い。<b>2015・2020・2025年は、国勢に最も近い時点の住基値</b>（各市が公表する9月末または10月1日現在。同時点の公表がない秋田市・山形市・高松市、2015・2020年の和歌山市は翌年1月1日）を使っています。<b>2010年のみ2011年3月31日</b>で、当時の住基は日本人のみです。</p>
+<p><b>スケールは既定で全期間共通</b>（表示中の都市と全年で1つの倍率）なので、絞り込みや東京23区の除外に合わせて自動的に拡大し、年をまたいで棒の長さを比較できます。<b>「年ごと」</b>は各年の最大に合わせて拡大して見やすくなりますが、同じ都市の棒の高さを年どうしで比べられません（数値は各棒の下に表示）。<b>「東京23区をスケールから除外」</b>は、東京の棒を残したままスケール計算だけから外します。上限を超える棒は▲で切って表示し、正確な値は各棒の下とツールチップに残します。</p></details>
+<p class="noteLink"><b>基準日・出典・読み方の注意</b>は<a href="./index.html#notes-national">ランディングページにまとめました</a>。</p>
+<p role="radiogroup" aria-label="表示単位"><label><input type="radio" name="natMode" value="abs" checked> 人数</label> <label class="ml2"><input type="radio" name="natMode" value="pct"> 国勢人口比（%）</label></p>
+<p id="natScale" class="hint"></p>
+<p><label>スケール: <select id="natScaleMode"><option value="year">年ごと</option><option value="all" selected>全期間共通</option></select></label> <label class="ml2"><input type="checkbox" id="natNoTokyo"> 東京23区をスケールから除外</label> <button id="natFilterBtn" type="button" class="btn-sm ml2">選択した県で絞り込み</button> <button id="natClearBtn" type="button" class="btn-sm ml">絞り込み解除</button> <span id="natFilterMsg" role="status" class="hint ml"></span></p>
+<p class="hint">← 横にスクロールして47地点を比較（北から南の順）。県名のチェックで選んで絞り込めます。棒の右の小さい数字は住基の基準日（月/日）です →</p>
+<div class="prefbtns" id="natRegions" role="group" aria-label="地方で絞り込み"><button type="button" data-r="0" aria-pressed="false">北海道・東北</button><button type="button" data-r="1" aria-pressed="false">関東</button><button type="button" data-r="2" aria-pressed="false">中部</button><button type="button" data-r="3" aria-pressed="false">近畿</button><button type="button" data-r="4" aria-pressed="false">中国</button><button type="button" data-r="5" aria-pressed="false">四国</button><button type="button" data-r="6" aria-pressed="false">九州・沖縄</button></div>
 <div id="natGrid" class="natgrid" tabindex="0" role="region" aria-label="47地点の国勢と住基の差（横スクロール）"></div>
-<p style="color:#555;font-size:.85em;margin-top:8px">出典：総務省統計局「国勢調査」（各年10月1日、2010/2015/2020/2025）。2015・2020・2025年の住基は各市公式サイトの9月末・10月1日現在（一覧とURLは<a href="./docs/JUKI_OCT_SOURCES.html">47地点の住基出典</a>・<a href="./docs/NATIONAL_JUKI_SOURCES.html">2015・2020年の採用値</a>）、東京23区は東京都「住民基本台帳による世帯と人口（毎月）」、2010年と同時点の値がない市は総務省「住民基本台帳に基づく人口、人口動態及び世帯数」（2011年3月31日、2016/2021/2026年1月1日）。2025年国勢は確定値（2026-09-29公表）。</p>
-<section id="natComment" style="margin-top:16px;border-top:1px solid #ddd;padding-top:8px;line-height:1.7">
-<h3 style="margin:8px 0;color:#0b3d6b">考察：47地点の国勢と住基の差から読めること</h3>
-<p style="color:#555;font-size:.85em">差率＝(国勢−住基)÷国勢。下の原因は数値の傾向からの<b>推測</b>で、個別には検証していません（2026年10月時点のデータで作成）。</p>
+<p class="hint row--sm">出典：総務省統計局「国勢調査」（各年10月1日、2010/2015/2020/2025）。2015・2020・2025年の住基は各市公式サイトの9月末・10月1日現在（一覧とURLは<a href="./docs/JUKI_OCT_SOURCES.html">47地点の住基出典</a>・<a href="./docs/NATIONAL_JUKI_SOURCES.html">2015・2020年の採用値</a>）、東京23区は東京都「住民基本台帳による世帯と人口（毎月）」、2010年と同時点の値がない市は総務省「住民基本台帳に基づく人口、人口動態及び世帯数」（2011年3月31日、2016/2021/2026年1月1日）。2025年国勢は確定値（2026-09-29公表）。</p>
+<section id="natComment">
+<h3>考察：47地点の国勢と住基の差から読めること</h3>
+<p class="hint">差率＝(国勢−住基)÷国勢。下の原因は数値の傾向からの<b>推測</b>で、個別には検証していません（2026年10月時点のデータで作成）。</p>
 <ol>
 <li><b>大半の市は±1%以内。</b>2015・2020・2025年の差率の中央値は −0.1%・+0.3%・+0.2%。国勢と住基はおおむね一致しており、差は「どちらが正しいか」より「何を数えているか」の違いを映していると考えられます（国勢＝10月1日に実際に住んでいる場所、住基＝住民票の場所）。</li>
 <li><b>国勢が毎回多い都市＝学生や単身の転入者が多い都市。</b>京都（+4.1%）、仙台（+3.0%）、金沢（+2.6%）、福岡（+2.6%）、岡山（+2.0%）、名古屋（+1.5%）は、2015〜2025年の3回とも国勢が多くなっています。東京23区も3回とも国勢が多く（+0.9%・+1.5%・+1.5%）、人数では2020年に約15万人と全地点で最大です。大学・専門学校が集まる都市で、住民票を実家に残したまま住んでいる学生などが、国勢には数えられ住基には現れないためと考えられます。</li>
@@ -229,7 +250,7 @@ details.warn[open]>summary::before{content:"▼ "}
 </div>
 </div>
 </main>
-<footer><a href="./index.html">富山の人口を考える（ホーム）</a> ／ <a href="./index.html#notes">使い方・注意事項</a><br>Copyright EvoLiNQ / Code for Toyama</footer>
+<footer class="footer"><div class="wrap"><p>Copyright EvoLiNQ / Code for Toyama</p><nav aria-label="フッター"><a href="./index.html">ホーム</a> ／ <a href="./index.html#notes">使い方・注意事項</a> ／ <a href="./docs/SOURCES.html">出典</a></nav></div></footer>
 <script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" integrity="sha384-9nhczxUqK87bcKHh20fSQcTGD4qq5GhayNYSYWqwBkINBhOfQLg/P5HG5lF1urn4" crossorigin="anonymous"></script>
 <script defer src="./data/towns.js"></script>
 <script defer src="./data/townage.js"></script>
@@ -376,7 +397,28 @@ function censusTownAgeVals(idxs,mode,sex){
  return ok?s:null;
 }
 let tc=null,dc=null,deferCharts=true;
+function syncUrl(){
+ try{
+  var u=new URL(location.href);
+  if(ageMode==='all')u.searchParams.delete('age');else u.searchParams.set('age',ageMode);
+  if(scopeKind==='city'||!scopeKey){u.searchParams.delete('scope');u.searchParams.delete('key');}
+  else{u.searchParams.set('scope',scopeKind);u.searchParams.set('key',scopeKey);}
+  history.replaceState(null,'',u);
+ }catch(e){}
+}
+var AGE_VALUE=/^(all|a0|a15|a65|pre|pri|jun|high|univ|w2340|w4165|w6675|w76|b([0-9]|1[0-9]|20))$/;
+function applyUrlState(){
+ var q;try{q=new URLSearchParams(location.search);}catch(e){return;}
+ var a=q.get('age');
+ if(a&&AGE_VALUE.test(a)){ageMode=a;document.getElementById('ageFilter').value=a;}
+ var sk=q.get('scope'),key=q.get('key');
+ if(key&&(sk==='town'||sk==='oaza'||sk==='district')){
+  var found=(sk==='town')?TOWNS.some(function(t){return t[0]===key;}):!!((sk==='oaza'?OAZA:DIST)[key]);
+  if(found){document.getElementById('townSearch').value=key;setScope(sk,key);}
+ }
+}
 function render(){
+ syncUrl();
  data.sort((a,b)=>a.date.localeCompare(b.date));
  const idxs=scopeMembers();
  const scopeName=(scopeKind==='city')?'全市':scopeKey;
@@ -413,7 +455,7 @@ function render(){
   notes=labels.map((_,i)=>(i===0)?'国勢2020-10・住基2020-03（7か月差）'+noteExtra:'住基3月末・年齢内訳');
  }
  const dif={};
- SEXLIST.forEach(([nm,sx])=>{dif[sx]=labels.map((_,i)=>((S[sx].cen[i]!=null&&S[sx].juk[i]!=null)?S[sx].juk[i]-S[sx].cen[i]:null));});
+ SEXLIST.forEach(([nm,sx])=>{dif[sx]=labels.map((_,i)=>((S[sx].cen[i]!=null&&S[sx].juk[i]!=null)?S[sx].cen[i]-S[sx].juk[i]:null));});
  const cen=S.all.cen,juk=S.all.juk;
  const lc=[...labels.keys()].reverse().map(i=>cen[i]!=null?i:null).find(i=>i!=null);
  const lj=[...labels.keys()].reverse().map(i=>juk[i]!=null?i:null).find(i=>i!=null);
@@ -425,8 +467,8 @@ function render(){
  else{kCensus.textContent=(scopeKind==='city'?'未取得':'対象外');kCensusDate.textContent=(scopeKind==='city'?'2015・2020年のみ':'国勢対応なし（住基細分・秘匿等）');}
  if(ji!=null){kJuki.textContent=juk[ji].toLocaleString()+'人';kJukiDate.textContent=jukiDateLabel(labels[ji]);}
  else{kJuki.textContent='-';kJukiDate.textContent='データなし（秘匿・新設等）';}
- kDiffLabel.textContent='差（'+ageName+'・'+scopeName+'）';
- kDiff.textContent=(both!=null?(juk[both]-cen[both]).toLocaleString()+'人':'-');
+ kDiffLabel.textContent='差（'+ageName+'・'+scopeName+'）国勢−住基';
+ kDiff.textContent=(both!=null?(cen[both]-juk[both]).toLocaleString()+'人':'-');
  kDiffDate.textContent=(both!=null)?(jukiDateLabel(labels[both])===labels[both]?labels[both]:labels[both]+'／'+jukiDateLabel(labels[both]).slice(5)):'－';
  scopeNote.textContent=((scopeKind==='city')?'全市表示中：国勢と住基の差を表示します。':'表示中：'+scopeName+'（国勢2020-10対応分のみ差を表示。未対応は住基のみ）。')+noteExtra;
  if(suspectN>0){
@@ -443,11 +485,13 @@ function render(){
   tb.appendChild(tr);
  });
  const TT=' '+ageName+' '+scopeName;
+ document.getElementById('trendSub').textContent=ageName+'・'+scopeName+'　国勢調査＝紺、住民基本台帳＝オレンジ（実線＝計、破線＝男、点線＝女）';
+ document.getElementById('diffSub').textContent=ageName+'・'+scopeName+'　正＝国勢が多い、負＝住基が多い';
  const xlabs=labels.map(shortMonth);
  const tipTitle=(it)=>{const fl=it[0].chart.config.options.fullLabels;const i=it[0].dataIndex;return fl?fl[i]:it[0].label;};
  const TST=[{dash:[],pt:'circle'},{dash:[6,3],pt:'triangle'},{dash:[2,3],pt:'rect'},{dash:[],pt:'rectRot'},{dash:[6,3],pt:'star'},{dash:[2,3],pt:'crossRot'}];
  const TDS=[['国勢計',S.all.cen],['国勢男',S.M.cen],['国勢女',S.F.cen],['住基計',S.all.juk],['住基男',S.M.juk],['住基女',S.F.juk]]
-  .map(([lb,dt],i)=>({label:lb+TT,data:dt,spanGaps:true,borderDash:TST[i].dash,pointStyle:TST[i].pt,borderWidth:2}));
+  .map(([lb,dt],i)=>({label:lb,data:dt,spanGaps:true,borderDash:TST[i].dash,pointStyle:TST[i].pt,borderWidth:(i%3===0?3:2),borderColor:(i<3?'#0b3d6b':'#e67e22'),backgroundColor:(i<3?'#0b3d6b':'#e67e22')}));
  const axOpts=(extra)=>Object.assign({responsive:true,maintainAspectRatio:false,animation:false,layout:{padding:{top:20}},plugins:{legend:{position:'bottom'},tooltip:{callbacks:{title:tipTitle,label:(c)=>' '+c.dataset.label+': '+fmt(c.parsed.y)}}},scales:{y:{ticks:{callback:(v)=>fmt(v)}}}},extra||{});
  const bothIdx=labels.map((_,i)=>i).filter(i=>(S.all.cen[i]!=null&&S.all.juk[i]!=null));
  const labD=bothIdx.map(i=>labels[i]),xD=labD.map(shortMonth);
@@ -455,7 +499,7 @@ function render(){
  const drawCharts=()=>{
   if(tc)tc.destroy();if(dc)dc.destroy();
   tc=new Chart(document.getElementById('trend'),{type:'line',data:{labels:xlabs,datasets:TDS},options:axOpts({fullLabels:labels})});
-  dc=new Chart(document.getElementById('diff'),{type:'bar',data:{labels:xD,datasets:[{label:'差計'+TT,data:dD.all},{label:'差男'+TT,data:dD.M},{label:'差女'+TT,data:dD.F}]},options:axOpts({fullLabels:labD})});
+  dc=new Chart(document.getElementById('diff'),{type:'bar',data:{labels:xD,datasets:[{label:'差計',data:dD.all,backgroundColor:'#0b3d6b'},{label:'差男',data:dD.M,backgroundColor:'#6fa8dc'},{label:'差女',data:dD.F,backgroundColor:'#f0a45a'}]},options:axOpts({fullLabels:labD})});
  };
  const raf=(typeof window!=='undefined'&&typeof window.requestAnimationFrame==='function')?function(cb){window.requestAnimationFrame(cb);}:null;
  if(deferCharts&&raf){deferCharts=false;raf(()=>raf(drawCharts));}
@@ -532,7 +576,7 @@ function rankRows(g,year){
   });
  }
  return out.filter(r=>r.c!=null&&r.j!=null)
-  .map(r=>({label:r.label,c:r.c,j:r.j,d:r.j-r.c,rate:r.c?((r.j-r.c)/r.c*100):null,f:r.f||'',sus:!!r.sus}))
+  .map(r=>({label:r.label,c:r.c,j:r.j,d:r.c-r.j,rate:r.c?((r.c-r.j)/r.c*100):null,f:r.f||'',sus:!!r.sus}))
   .sort((a,b)=>(g==='town'||g==='oaza'||g==='district')?Math.abs(b.d)-Math.abs(a.d):0);
 }
 function rankRowHTML(r,i){
@@ -588,8 +632,8 @@ function renderRank(){
      scales:{x:{ticks:{callback:(v)=>fmt(v)}}},fullLabels:labs}};
   }else{
    cfg={type:'bar',
-    data:{labels:top.map(r=>r.label),datasets:[{label:'差（住基－国勢）',data:top.map(r=>r.d),
-     backgroundColor:top.map(r=>r.f?'#f0a000':(r.d>=0?'#0b5cad':'#c0392b')),
+    data:{labels:top.map(r=>r.label),datasets:[{label:'差（国勢−住基）',data:top.map(r=>r.d),
+     backgroundColor:top.map(r=>r.f?'#f0a000':(r.d>=0?'#c0392b':'#0b5cad')),
      borderColor:top.map(r=>r.f?'#8a4b00':undefined),borderWidth:top.map(r=>r.f?2:0)}]},
     options:{responsive:true,maintainAspectRatio:false,indexAxis:'y',
      plugins:{legend:{display:false},tooltip:{callbacks:{title:(it)=>top[it[0].dataIndex].label,
@@ -601,26 +645,28 @@ function renderRank(){
  });
  const susTotal=(typeof CENSUS_FLAG!=='undefined')?CENSUS_FLAG.filter(f=>f==='suspect').length:0;
  document.getElementById('rankSusNote').textContent=inc?('（区域ずれ? '+susTotal+'件を含む）'):('（区域ずれ? '+susTotal+'件を除外）');
+ refreshRankFull();
 }
-function openRankFull(g){
- const meta={};RANKGROUPS.forEach(([k,nm])=>{meta[k]=nm;});
+function rankFullHTML(g){
  const ry=document.getElementById('rankYear').value;
- const yy=(g==='town'||g==='oaza'||g==='district')?'2020':ry;
+ const town=(g==='town'||g==='oaza'||g==='district');
+ const yy=town?'2020':ry;
  const all=rankRows(g,yy);
  const inc=document.getElementById('rankSus').checked;
  const rows=inc?all:all.filter(r=>!r.sus);
  const excluded=all.length-rows.length;
- const title='差ランキング：'+meta[g]+'（'+yy+'年'+((g==='town'||g==='oaza'||g==='district')?'・差の絶対値順':'・年齢順')+'）';
- const trs=rows.map((r,i)=>'<tr>'+rankRowHTML(r,i)+'</tr>').join('');
  const susN=rows.filter(r=>r.sus).length;
- const susNote=((excluded?('<p>区域ずれ?（疑い）の'+excluded+'件を除外して表示しています。</p>'):'')+(susN?'<p style="color:#8a4b00"><b>注意：</b>'+susN+'件は区域ずれ等の注記付き。差に境界の違いが含まれる場合があります。詳しくは <a href="./docs/boundary.html">区域ずれの説明</a>。</p>':''));
- const thead='<tr><th scope="col">順位</th><th scope="col">対象</th><th scope="col">国勢</th><th scope="col">住基</th><th scope="col">差</th><th scope="col">差率</th><th scope="col">注</th></tr>';
- const html='<!doctype html><html lang="ja"><head><!-- Google tag (gtag.js): deferred --><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag(\'js\',new Date());gtag(\'config\',\'G-0SFK86LPGH\');(function(){var d=false;function go(){if(d)return;d=true;var s=document.createElement(\'script\');s.async=true;s.src=\'https://www.googletagmanager.com/gtag/js?id=G-0SFK86LPGH\';document.head.appendChild(s);}addEventListener(\'load\',function(){if(\'requestIdleCallback\' in window){requestIdleCallback(go,{timeout:4000});}else{setTimeout(go,3000);}});[\'pointerdown\',\'keydown\',\'touchstart\'].forEach(function(e){addEventListener(e,go,{once:true,passive:true});});})();<\/script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+esc(title)+' - 富山市人口ビューアー</title><style>body{font-family:system-ui,"Hiragino Kaku Gothic ProN",Meiryo,sans-serif;margin:0;background:#f6f8fa;color:#222}main{max-width:1200px;margin:0 auto;padding:16px}table{width:100%;border-collapse:collapse;background:#fff;font-size:.85em}th,td{border:1px solid #ddd;padding:6px 8px;text-align:right}th:first-child,td:first-child,td:nth-child(2){text-align:left}a{color:#0b5cad}</style></head><body><main><h1>'+esc(title)+'</h1><p>'+yy+'年：国勢'+yy+'-10 vs 住基'+yy+'-09、全'+rows.length+'件。国勢・住基ともにあるもののみ。（注：調整＝親区域から子区域分を除算、区域ずれ?＝国勢と区域がずれている可能性、※＝一部に境界注記あり）</p>'+susNote+'<table><thead>'+thead+'</thead><tbody>'+trs+'</tbody></table></main></body></html>';
- const w=window.open('','_blank');
- if(!w)return;
- w.document.write(html);
- w.document.close();
- if(w.focus)w.focus();
+ const head='<p class="hint">'+yy+'年：国勢'+yy+'-10−住基'+yy+'-09、全'+rows.length+'件（'+(town?'差の絶対値順':'年齢順')+'）。国勢・住基ともにあるもののみ。</p>';
+ const notes=(excluded?('<p class="hint">区域ずれ?（疑い）の'+excluded+'件を除外して表示しています。</p>'):'')+(susN?'<p class="note warm"><b>注意：</b>'+susN+'件は区域ずれ等の注記付き。差に境界の違いが含まれる場合があります。詳しくは <a href="./docs/boundary.html">区域ずれの説明</a>。</p>':'');
+ const thead='<tr><th scope="col">順位</th><th scope="col">対象</th><th scope="col">国勢</th><th scope="col">住基</th><th scope="col">差（国勢−住基）</th><th scope="col">差率</th><th scope="col">注</th></tr>';
+ return head+notes+'<div class="table-wrap"><table class="rank-table"><thead>'+thead+'</thead><tbody>'+rows.map((r,i)=>'<tr>'+rankRowHTML(r,i)+'</tr>').join('')+'</tbody></table></div>';
+}
+function renderRankFull(g){
+ const box=document.getElementById('rankFull-'+g);
+ if(box)box.innerHTML=rankFullHTML(g);
+}
+function refreshRankFull(){
+ RANKGROUPS.forEach(([g])=>{const d=document.getElementById('rankDetails-'+g);if(d&&d.open)renderRankFull(g);});
 }
 function showTab(w){
  document.getElementById('viewOverview').style.display=(w==='ov'?'':'none');
@@ -628,7 +674,7 @@ function showTab(w){
  document.getElementById('viewNational').style.display=(w==='nat'?'':'none');
  document.getElementById('tabOverview').classList.toggle('active',w==='ov');
  document.getElementById('tabRank').classList.toggle('active',w==='rank');
- document.getElementById('tabNational').classList.toggle('active',w==='nat');
+ document.getElementById('tabNational').classList.toggle('active',w==='nat');[['tabOverview','ov'],['tabRank','rank'],['tabNational','nat']].forEach(function(p){document.getElementById(p[0]).setAttribute('aria-selected',String(w===p[1]));});
  if(document.body)document.body.classList.toggle('wide',w==='nat');
  if(w==='rank'){renderRank();ensureCensus(renderRank);}
  if(w==='nat'){renderNational();}
@@ -644,7 +690,7 @@ function tabFromUrl(){
 document.getElementById('tabOverview').addEventListener('click',()=>showTab('ov'));
 document.getElementById('tabRank').addEventListener('click',()=>showTab('rank'));
 document.getElementById('tabNational').addEventListener('click',()=>showTab('nat'));
-document.querySelectorAll('[data-rank]').forEach(b=>b.addEventListener('click',()=>openRankFull(b.dataset.rank)));
+document.querySelectorAll('details[data-rank]').forEach(d=>d.addEventListener('toggle',()=>{if(d.open)renderRankFull(d.dataset.rank);}));
 document.getElementById('rankYear').addEventListener('change',renderRank);
 document.getElementById('rankSus').addEventListener('change',renderRank);
 const NATIONAL=[
@@ -699,6 +745,17 @@ const NATIONAL=[
 function dtShort(s,y){var m=s.slice(5,7).replace(/^0/,'')+'/'+s.slice(8).replace(/^0/,'');return s.slice(0,4)===y?m:'翌'+m;}
 var NAT_TOKYO=NATIONAL.findIndex(function(r){return r[1]==='23区';});
 var natSel={},natFiltered=false,natScaleNoTokyo=false;
+var NAT_REGIONS=[['北海道・東北',['北海道','青森県','岩手県','宮城県','秋田県','山形県','福島県']],['関東',['茨城県','栃木県','群馬県','埼玉県','千葉県','東京都','神奈川県']],['中部',['新潟県','富山県','石川県','福井県','山梨県','長野県','岐阜県','静岡県','愛知県']],['近畿',['三重県','滋賀県','京都府','大阪府','兵庫県','奈良県','和歌山県']],['中国',['鳥取県','島根県','岡山県','広島県','山口県']],['四国',['徳島県','香川県','愛媛県','高知県']],['九州・沖縄',['福岡県','佐賀県','長崎県','熊本県','大分県','宮崎県','鹿児島県','沖縄県']]];
+function natRegionIdx(r){return NATIONAL.map(function(x,k){return NAT_REGIONS[r][1].indexOf(x[0])>=0?k:-1;}).filter(function(k){return k>=0;});}
+function natRegionOn(r){return natFiltered&&natRegionIdx(r).every(function(k){return natSel[k];});}
+function natSyncRegions(){document.querySelectorAll('#natRegions button[data-r]').forEach(function(b){b.setAttribute('aria-pressed',String(natRegionOn(+b.dataset.r)));b.classList.toggle('on',natRegionOn(+b.dataset.r));});}
+document.getElementById('natRegions').addEventListener('click',function(e){
+ var b=e.target.closest('button[data-r]');if(!b)return;
+ var r=+b.dataset.r,idx=natRegionIdx(r);
+ if(natRegionOn(r)){idx.forEach(function(k){delete natSel[k];});if(!Object.keys(natSel).length)natFiltered=false;}
+ else{if(!natFiltered)natSel={};idx.forEach(function(k){natSel[k]=true;});natFiltered=true;}
+ applyNatFilter();document.getElementById('natGrid').scrollLeft=0;
+});
 function natVisible(i){return !natFiltered||!!natSel[i];}
 function natScaleVisible(i){return natVisible(i)&&!(natScaleNoTokyo&&i===NAT_TOKYO);}
 function natFilterLabel(showN,excludedTokyo){
@@ -759,13 +816,14 @@ function renderNational(){
    var y=v>=0?-h:0;
    var col=v>=0?'#c0392b':'#0b5cad',cut=raw>capH+0.5;
    bars+='<rect x="'+x+'" y="'+y+'" width="'+bw+'" height="'+h+'" rx="2" fill="'+col+'"'+(cut?' fill-opacity="0.5"':'')+'><title>'+esc(YR[i]+' '+o.dt[i]+'：住基 '+fmt(o.jk[i])+'人 / 国勢 '+fmt(o.cn[i])+'人（差 '+fv(v)+'）')+'</title></rect>';
-   if(cut)bars+='<text x="'+(x+bw/2)+'" y="'+(v>=0?-h-3:h+9)+'" text-anchor="middle" font-size="7" fill="'+col+'">'+(v>=0?'▲':'▼')+'</text>';
+   if(cut)bars+='<text x="'+(x+bw/2)+'" y="'+(v>=0?-h-3:h+9)+'" text-anchor="middle" font-size="9" fill="'+col+'">'+(v>=0?'▲':'▼')+'</text>';
   }
   var svg='<svg data-up="'+up+'" data-dn="'+dn+'" viewBox="0 '+(-up-pad)+' '+W+' '+Hc+'" width="100%" height="'+Hc+'" role="img" aria-label="'+esc(o.p+o.c)+' 国勢と住基の差"><line x1="4" y1="0" x2="'+(W-4)+'" y2="0" stroke="#bbb"></line>'+bars+'</svg>';
   var sub=YR.map(function(y,i){return y+' '+fv(o.v[i])+'<span class="dt">'+dtShort(o.dt[i],y)+'</span>';}).join('<br>');
   return '<div class="natcell" data-i="'+idx+'"'+(natVisible(idx)?'':' hidden')+'><h4><label><input type="checkbox" class="natChk" data-i="'+idx+'"'+(natSel[idx]?' checked':'')+'> '+esc(o.p)+' '+esc(o.c)+'</label></h4>'+svg+'<div class="sub">'+sub+'</div></div>';
  }).join('');
  document.getElementById('natFilterMsg').textContent=natFilterLabel(show.length,excludedTokyo);
+ natSyncRegions();
  alignNational();
 }
 // 横に並ぶ都市どうしで0の軸の高さを揃える（1段表示なので全都市で上下の最大幅を共有）
@@ -807,7 +865,7 @@ var natResizeT;
 window.addEventListener('resize',function(){clearTimeout(natResizeT);natResizeT=setTimeout(alignNational,150);});
 document.querySelectorAll('input[name="natMode"]').forEach(function(el){el.addEventListener('change',renderNational);});
 document.getElementById('natScaleMode').addEventListener('change',renderNational);
-window.addEventListener('DOMContentLoaded',function(){buildScopes();fillTownList();render();var t=tabFromUrl();if(t&&t!=='ov')showTab(t);});
+window.addEventListener('DOMContentLoaded',function(){buildScopes();applyUrlState();fillTownList();render();var t=tabFromUrl();if(t&&t!=='ov')showTab(t);});
 </script>
 </body>
 </html>

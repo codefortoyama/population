@@ -40,7 +40,7 @@ const ageRows = ["2010-10-01", "2015-10-01", "2020-10-01", "2025-10-01"].map((da
   };
 });
 
-const latest = citySeries.find((r) => r.date === "2026-08-31");
+const latest = citySeries.filter((r) => r.juki != null).sort((a, b) => a.date.localeCompare(b.date)).pop();
 
 const cities = national.map((r) => [r.pref, r.city, r.census]);
 const out = `/* 自動生成: node tools/build_landing.mjs

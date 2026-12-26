@@ -4,7 +4,7 @@
 nennreibetsu2309.xlsx (年次の推移表) は2023年9月末までなので、それ以降は月次ファイルの
 《a〜b》小計行（総計＝日本人＋外国人）から作る:
   2024-09-30 ← nenreibetsu2409.xlsx, 2025-10-01 ← nenreibetsu2509.xlsx,
-  2026-08-31 ← nenreibetsu2608.xlsx
+  2026-11-30 ← nenreibetsu2611.xlsx
 合計が各行の juki / jm / jf と一致しない場合は中止する。
 
 Usage: python tools/fetch_raw.py && python tools/build_juki_age.py
@@ -18,7 +18,7 @@ import openpyxl
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 RAW = ROOT / "data" / "raw"
 TARGETS = {"2024-09-30": "nenreibetsu2409.xlsx", "2025-10-01": "nenreibetsu2509.xlsx",
-           "2026-08-31": "nenreibetsu2608.xlsx"}
+           "2026-11-30": "nenreibetsu2611.xlsx"}
 
 
 def read(path):

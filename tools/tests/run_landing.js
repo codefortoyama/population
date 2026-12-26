@@ -68,7 +68,7 @@ check("47 cities", cities.length === 47 && cities[15][1] === "富山市");
 check("Toyama census series", JSON.stringify(toyama.census) === JSON.stringify([421239, 421953, 418686, 413938, 399197]), toyama.census.join("/"));
 check("Toyama age years", toyama.age.length === 4 && toyama.age[3].year === 2025);
 check("Toyama 2025 age groups", JSON.stringify(toyama.age[3].v) === JSON.stringify([42744, 230923, 47812, 73358]), toyama.age[3].v.join("/"));
-check("latest juki reference", toyama.latestJuki && toyama.latestJuki.value === 399759);
+check("latest juki reference", toyama.latestJuki && toyama.latestJuki.value === 399378);
 
 const natToyama = national.find((r) => r.city === "富山市");
 check("national.json Toyama matches landing", JSON.stringify(natToyama.census) === JSON.stringify(toyama.census.slice(1)));
@@ -76,7 +76,7 @@ check("national.json Toyama matches landing", JSON.stringify(natToyama.census) =
 check("rank2025 rendered", ids.rank2025 && ids.rank2025.textContent === "−3.6%", ids.rank2025 && ids.rank2025.textContent);
 check("rankPop rendered", ids.rankPop && ids.rankPop.textContent === "23位", ids.rankPop && ids.rankPop.textContent);
 check("rank1025 rendered", ids.rank1025 && ids.rank1025.textContent === "−5.4%", ids.rank1025 && ids.rank1025.textContent);
-check("latest juki note rendered", ids.latestJukiNote && ids.latestJukiNote.textContent.includes("399,759"), ids.latestJukiNote && ids.latestJukiNote.textContent);
+check("latest juki note rendered", ids.latestJukiNote && ids.latestJukiNote.textContent.includes("399,378"), ids.latestJukiNote && ids.latestJukiNote.textContent);
 const tbody = ids.cityTable && ids.cityTable._children.tbody;
 check("table contains Toyama", tbody && tbody.innerHTML.includes("富山市"));
 check("table contains Tokyo 23 wards", tbody && tbody.innerHTML.includes("東京23区"));

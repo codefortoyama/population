@@ -19,7 +19,7 @@ TOTAL_FILES = [
     ("shukei2309.xlsx", "2023-09"),
     ("town2409.xlsx", "2024-09"),
     ("town2509.xlsx", "2025-09"),
-    ("town2608.xlsx", "2026-08"),
+    ("town2611.xlsx", "2026-11"),
 ]
 AGE_FILES_20 = ["ta_r2_t1.xlsx", "ta_r2_t2.xlsx", "townage_r2_6.xlsx"]
 AGE_FILES_25 = ["ta_r7_t1.xlsx", "ta_r7_t2.xlsx", "ta_r7_6.xlsx"]

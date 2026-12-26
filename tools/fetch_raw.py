@@ -11,14 +11,14 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 RAW = ROOT / "data" / "raw"
 
 URLS = {
-    # 住基 町丁合計（各年9月末、2026年のみ8月末）
+    # 住基 町丁合計（各年9月末、2026年のみ11月末）
     "town2009.xlsx": "https://opdt.city.toyama.lg.jp/dataset/38de10a1-d7b2-4053-a6b3-2bb19a472b6a/resource/8e342632-170e-46e1-8f2d-8c58977a3be2/download/shukei2009.xlsx",
     "town2109.xlsx": "https://opdt.city.toyama.lg.jp/dataset/23bdc2ba-9d52-4b4c-a553-abed28d81cb7/resource/b3c5b362-d620-438d-910a-11ac18f30540/download/intfs01.int.toyama-city.localredirect111015downloadsshukei2109.xlsx",
     "town2209.xlsx": "https://opdt.city.toyama.lg.jp/dataset/f873dcc3-35d4-4af2-ac3d-e9242ecfc54c/resource/814ffd74-894a-49bd-b3e7-f02ee06f0875/download/shukei2209.xlsx",
     "shukei2309.xlsx": "https://opdt.city.toyama.lg.jp/dataset/123e3f6c-8925-4903-b87b-1d1cac50aa1b/resource/70d19448-4e22-47a7-b635-07e3665a8d77/download/shukei2309.xlsx",
     "town2409.xlsx": "https://opdt.city.toyama.lg.jp/dataset/897788a5-d778-464d-bab2-0019ac8f8dd5/resource/d7ef31c7-a506-4a45-b266-32651c6efc8b/download/shukei2409.xlsx",
     "town2509.xlsx": "https://opdt.city.toyama.lg.jp/dataset/bd48b15b-bbb8-4aff-b610-7cc682849b1c/resource/65f56321-1a46-4334-9a29-ad13ed05e837/download/shukei2509.xlsx",
-    "town2608.xlsx": "https://opdt.city.toyama.lg.jp/dataset/1087963b-6947-4f79-8b8a-ca352addbafb/resource/ae28511c-392c-4700-8971-735aa1af1015/download/shukei2608.xlsx",
+    "town2611.xlsx": "https://opdt.city.toyama.lg.jp/dataset/1087963b-6947-4f79-8b8a-ca352addbafb/resource/2fae9f3a-536c-4c64-98b9-5e5b4d7b2e83/download/shukei2611.xlsx",
     # 住基 町丁合計 H27.9（2015年突合用）
     "town1509.xlsx": "https://opdt.city.toyama.lg.jp/dataset/958bab29-eb5a-4926-842c-9f68def130f5/resource/7fcca612-c593-4c58-9163-3caf4fb817ac/download/kosyobetsusyukei1509.xlsx",
     # 住基 町丁×年齢（3月末）
@@ -33,7 +33,7 @@ URLS = {
     # 住基 全市 年齢×性別（月末、2023年9月末より後。tools/build_juki_age.py）
     "nenreibetsu2409.xlsx": "https://opdt.city.toyama.lg.jp/dataset/4aecb9d0-d102-4403-89a0-519241be29a7/resource/18792347-ced9-4e98-9f85-4d170379dd86/download/nenreibetsu2409.xlsx",
     "nenreibetsu2509.xlsx": "https://opdt.city.toyama.lg.jp/dataset/e92ab994-edd1-4b9a-9130-4716da2ff8e6/resource/251ece31-7364-481c-8a5c-f62c27686976/download/nenreibetsu2509.xlsx",
-    "nenreibetsu2608.xlsx": "https://opdt.city.toyama.lg.jp/dataset/f92a1f0d-2a7a-4f43-ac2b-c3f0781ff41d/resource/6e0ea5f7-39df-4b00-b8a9-ac912f9b5ca8/download/nenreibetsu2608.xlsx",
+    "nenreibetsu2611.xlsx": "https://opdt.city.toyama.lg.jp/dataset/f92a1f0d-2a7a-4f43-ac2b-c3f0781ff41d/resource/9d0995a9-9b97-4304-b323-5dc0c2aba8c5/download/nenreibetsu2611.xlsx",
     "jinko2309.xlsx": "https://opdt.city.toyama.lg.jp/dataset/3462aeb4-7ccc-4f8c-8442-f59bb86a4b78/resource/92e7c50c-67bc-423e-8317-35e90515eb11/download/jinko2309.xlsx",
     "jinko.xlsx": "https://opdt.city.toyama.lg.jp/dataset/baa8838e-59c4-47ae-9bc7-f253d7f001ca/resource/d5852ca6-eae9-4146-aff5-f1a25a97ecf8/download/jinko.xlsx",
     # 国勢 2020 小地域（合計・5歳）

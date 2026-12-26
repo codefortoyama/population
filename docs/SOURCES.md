@@ -1,6 +1,6 @@
 # 出典一覧（富山市人口ビューアー）
 
-取得時期：2026年10月（特記なき限り）。ライセンス：富山市オープンデータはCC-BY、
+取得時期：2026年10月（特記なき限り）。2026-12-26追記更新：J1b・J9・J16の2026年11月末分。ライセンス：富山市オープンデータはCC-BY、
 e-Stat掲載データはe-Stat利用規約に従い出典を記載して利用。
 
 原料ファイル（`data/raw/`）はリポジトリに含めていません。`python tools/fetch_raw.py` で再取得できます
@@ -28,7 +28,7 @@ e-Stat掲載データはe-Stat利用規約に従い出典を記載して利用�
 | # | 内容 | ファイル・リソース | 基準日 | 利用箇所 |
 |---|------|-------------------|--------|----------|
 | J1 | 全市5歳×性別（各年9月末） | `nennreibetsu2309.xlsx`（dataset `3462aeb4-…` / resource `ca5e485c-…`） | 1980-2023年各9月末 | 全市j5m/j5f（2005年以降を組込、T系列・合計と検証済み） |
-| J1b | 全市5歳×性別（月末） | `nenreibetsu2409.xlsx`（dataset `4aecb9d0-…`）、`nenreibetsu2509.xlsx`（`e92ab994-…`）、`nenreibetsu2608.xlsx`（`f92a1f0d-…`）「富山市年齢別・性別人口」 | 2024-09-30、2025-09-30、2026-08-31 | 全市j5/j5m/j5f（`tools/build_juki_age.py`、《》小計行の総計＝日本人＋外国人。合計は既存の住基値と一致を確認） |
+| J1b | 全市5歳×性別（月末） | `nenreibetsu2409.xlsx`（dataset `4aecb9d0-…`）、`nenreibetsu2509.xlsx`（`e92ab994-…`）、`nenreibetsu2611.xlsx`（`f92a1f0d-…` / resource `9d0995a9-…`）「富山市年齢別・性別人口」 | 2024-09-30、2025-09-30、2026-11-30 | 全市j5/j5m/j5f（`tools/build_juki_age.py`、《》小計行の総計＝日本人＋外国人。合計は既存の住基値と一致を確認） |
 | J2 | 全市人口・世帯推移 | `jinko2309.xlsx`（resource `92e7c50c-…`）、`jinko.xlsx`（dataset `baa8838e-…` / resource `d5852ca6-…`） | 各年 | 補助検証用 |
 | J3 | 町丁合計 R2.9 | `town2009.xlsx`（`shukei2009.xlsx`、dataset `38de10a1-…` / resource `8e342632-…`） | 2020-09-30 | `towns.js` 2020年列 |
 | J4 | 町丁合計 R3.9 | `town2109.xlsx`（dataset `23bdc2ba-…` / resource `b3c5b362-…`） | 2021-09-30 | `towns.js` 2021年列 |
@@ -36,14 +36,14 @@ e-Stat掲載データはe-Stat利用規約に従い出典を記載して利用�
 | J6 | 町丁合計 R5.9 | `shukei2309.xlsx`（dataset `123e3f6c-…` / resource `70d19448-…`） | 2023-09-30 | `towns.js` 2023年列（町丁順の基準） |
 | J7 | 町丁合計 R6.9 | `town2409.xlsx`（`shukei2409.xlsx`、dataset `897788a5-…` / resource `d7ef31c7-…`） | 2024-09-30 | `towns.js` 2024年列 |
 | J8 | 町丁合計 R7.9 | `town2509.xlsx`（`shukei2509.xlsx`、dataset `bd48b15b-…` / resource `65f56321-…`） | 2025-09-30 | `towns.js` 2025年列 |
-| J9 | 町丁合計 R8.8 | `town2608.xlsx`（`shukei2608.xlsx`、dataset `1087963b-…` / resource `ae28511c-…`） | 2026-08-31 | `towns.js` 2026年列 |
+| J9 | 町丁合計 R8.11 | `town2611.xlsx`（`shukei2611.xlsx`、dataset `1087963b-…` / resource `2fae9f3a-…`） | 2026-11-30 | `towns.js` 2026年列 |
 | J10 | 町丁年齢 R2.3（富山地域1・2） | `ta_r2_t1.xlsx`（`r2-1.xlsx`）、`ta_r2_t2.xlsx`（`r2-2.xlsx`、dataset `4850d965-…`） | 2020-03-31 | `townage.js` 2020年 |
 | J11 | 町丁年齢 R2.3（6地域） | `townage_r2_6.xlsx`（`r2-3.xlsx`、dataset `33d5a4e0-…` / resource `9c5a4ce4-…`） | 2020-03-31 | `townage.js` 2020年 |
 | J12 | 町丁年齢 R7.3（富山地域1・2） | `ta_r7_t1.xlsx`（`tyotyonenrei2503-1.xlsx`）、`ta_r7_t2.xlsx`（`-2.xlsx`、dataset `4850d965-…`） | 2025-03-31 | `townage.js` 2025年 |
 | J13 | 町丁年齢 R7.3（6地域） | `ta_r7_6.xlsx`（`tyotyonenrei2503-3.xlsx`、dataset `33d5a4e0-…` / resource `563436c6-…`） | 2025-03-31 | `townage.js` 2025年 |
 | J14 | 町丁合計 H27.9 | `town1509.xlsx`（`kosyobetsusyukei1509.xlsx`、`https://opdt.city.toyama.lg.jp/dataset/toukei09`） | 2015-09-30 | `towns15.js`（通称突合、将来用） |
 | J15 | 外国人住基 | `gaikoku2009.xlsx`（`jyuuminsuu2009.xlsx`＝R2.9、dataset `28c40c5d-…`）、`gaikoku1509.xlsx`（`jyuuminsuu1509.xlsx`＝H27.9、dataset `5536e9cf-…`） | 2015年・2020年9月 | CSV注記のみ（2015年9月5,270人、2020年9月7,393人） |
-| J16 | 富山市TOP R8.8末 399,759 | `town2608.xlsx`（dataset `1087963b-…` / resource `ae28511c-…`、町丁合計と一致を確認） | 2026-08-31 | CSV/JSONの参考値 |
+| J16 | 富山市TOP R8.11末 399,378 | `town2611.xlsx`（dataset `1087963b-…` / resource `2fae9f3a-…`、年齢別・性別人口の合計と一致を確認） | 2026-11-30 | CSV/JSONの参考値 |
 
 ダウンロード基点：`https://opdt.city.toyama.lg.jp/dataset/toukei09`（公称別・町丁別集計表）ほか各データセット。
 全ファイルは `data/raw/` に保存。町丁合計は市合計と全7年一致で検証済み。

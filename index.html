@@ -31,11 +31,12 @@ addEventListener('load',function(){if('requestIdleCallback' in window){requestId
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://codefortoyama.github.io/population/assets/eyecatch-og.jpg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2032%2032'%3E%3Crect%20width='32'%20height='32'%20rx='6'%20fill='%230b3d6b'/%3E%3Ctext%20x='16'%20y='22'%20font-size='16'%20text-anchor='middle'%20fill='%23fff'%20font-family='sans-serif'%3E%E5%AF%8C%3C/text%3E%3C/svg%3E">
+<link rel="preload" as="image" href="./assets/eyecatch-1080.jpg" imagesrcset="./assets/eyecatch-720.jpg 720w, ./assets/eyecatch-1080.jpg 1080w, ./assets/eyecatch.jpg 1440w" imagesizes="100vw" fetchpriority="high">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="./assets/site.css">
 <style>
 .hero{position:relative;overflow:hidden;background:#eef4f9;color:var(--ink);padding:0}
-.hero h1.hero-media{margin:0;font-size:0;line-height:0;background:#dcebf5;border-bottom:1px solid #dbe6ee}
+.hero .hero-media{margin:0;font-size:0;line-height:0;background:#dcebf5;border-bottom:1px solid #dbe6ee}
 .hero-media img{display:block;width:100%;height:auto}
 .hero-copy{background:linear-gradient(180deg,#f8fbfd 0%,#eef4f9 100%);padding:28px 0 0}
 .hero-inner{position:relative;z-index:1;padding-bottom:30px}
@@ -150,8 +151,6 @@ tbody tr.is-toyama:hover{background:#ffe8cc}
 .question .q-link+.q-link{margin-left:16px}
 /* 2026 visual refresh */
 .hero{background:#102a2a;padding-top:22px;color:#fff}
-.hero h1.hero-media{width:min(1180px,calc(100% - 48px));margin:0 auto;overflow:hidden;background:#183b38;border:1px solid rgba(255,255,255,.12);border-radius:32px;box-shadow:0 30px 80px -34px #000}
-.hero-media img{aspect-ratio:21/9;object-fit:cover;object-position:center 48%;filter:saturate(.88) contrast(1.04)}
 .hero-copy{background:#102a2a;padding:0}
 .hero-inner{padding:42px 0 46px}
 .hero-lead{max-width:760px;margin:0;color:#dbe6e2;font-size:clamp(1rem,2vw,1.18rem);line-height:1.9;letter-spacing:.01em}
@@ -208,8 +207,6 @@ tbody tr.is-toyama:hover{background:#ffe8cc}
 }
 @media(max-width:620px){
  .hero{padding-top:12px}
- .hero h1.hero-media{width:calc(100% - 24px);border-radius:22px}
- .hero-media img{aspect-ratio:4/3}
  .hero-inner{padding:28px 0 34px}
  .hero-lead{font-size:.98rem}
  .hero-stats{grid-template-columns:1fr}
@@ -229,6 +226,7 @@ tbody tr.is-toyama:hover{background:#ffe8cc}
 <div class="site-bar"><div class="wrap"><nav class="site-nav" aria-label="サイト内の移動"><a href="./index.html" aria-current="page">ホーム</a><a href="./dashboard.html">町丁・年齢</a><a href="./dashboard.html?tab=rank">ランキング</a><a href="./dashboard.html?tab=national">全国比較</a><a href="./students.html">大学生×差</a></nav></div></div>
 
 <header class="hero">
+<div class="hero-media"><img src="./assets/eyecatch.jpg" srcset="./assets/eyecatch-720.jpg 720w, ./assets/eyecatch-1080.jpg 1080w, ./assets/eyecatch.jpg 1440w" sizes="100vw" width="1440" height="810" alt="富山市人口ビューアー。富山市の人口を、みんなで考える。" fetchpriority="high" decoding="async"></div>
 <div class="hero-copy">
 <div class="wrap hero-inner">
 <p class="hero-label">人口データ / 富山市 / 2025</p>

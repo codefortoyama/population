@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>境界不一致の対応（2020年国勢町丁、2026-10-04） - 富山市人口ビューアー</title>
-<meta name="description" content="国勢小地域と住基通称町丁は区域が一致しない場合がある。tools/build_censustown.py で以下を適用し、結果を data/censustown.js＋CENSUS_FLAG に格納。">
+<title>境界不一致の対応（2020年・2025年国勢町丁、2026-12-26） - 富山市人口ビューアー</title>
+<meta name="description" content="国勢小地域と住基通称町丁は区域が一致しない場合がある。tools/build_censustown.py で以下を適用し、結果を data/censustown.js＋CENSUS_FLAG（2020年）と CENSUS_TOWN25*＋CENSUS_FLAG25（2025年）に格納。">
 <meta name="color-scheme" content="light">
 <style>
 :root{--navy:#0b3d6b;--blue:#0b5cad;--ink:#1f2933;--muted:#5b6773;--line:#d9e0e7;--bg:#f5f7fa;--accent:#e07a1f}
@@ -79,8 +79,8 @@ footer{text-align:center;color:#667380;font-size:.82rem;padding:18px 16px 30px}
 <header>
 <div class="wrap">
 <p class="eyebrow">富山市人口ビューアー / ドキュメント</p>
-<h1>境界不一致の対応（2020年国勢町丁、2026-10-04）</h1>
-<p class="meta">HTML版 ・ 2026-10-04 更新</p>
+<h1>境界不一致の対応（2020年・2025年国勢町丁、2026-12-26）</h1>
+<p class="meta">HTML版 ・ 2026-12-26 更新</p>
 </div>
 </header>
 <nav class="site-nav" aria-label="サイト内">
@@ -92,9 +92,9 @@ footer{text-align:center;color:#667380;font-size:.82rem;padding:18px 16px 30px}
 </div>
 </nav>
 <main>
-<nav class="card toc" aria-label="目次"><h2>目次</h2><ul><li><a href="#sec-2">ルール</a></li><li><a href="#sec-3">件数</a></li><li><a href="#sec-4">境界差の疑い候補（町丁単位）</a></li><li><a href="#sec-5">主な修正例</a></li><li><a href="#sec-6">実差の可能性（要確認、修正なし）</a></li></ul></nav>
+<nav class="card toc" aria-label="目次"><h2>目次</h2><ul><li><a href="#sec-2">ルール</a></li><li><a href="#sec-3">件数</a></li><li><a href="#sec-4">境界差の疑い候補（町丁単位）</a></li><li><a href="#sec-5">主な修正例</a></li><li><a href="#sec-6">実差の可能性（要確認、修正なし）</a></li><li><a href="#sec-7">2025年国勢調査 小地域集計の追加（2026-12-26）</a></li></ul></nav>
 <article class="card doc">
-<p>国勢小地域と住基通称町丁は区域が一致しない場合がある。<code>tools/build_censustown.py</code> で以下を適用し、結果を <code>data/censustown.js</code>＋<code>CENSUS_FLAG</code> に格納。</p>
+<p>国勢小地域と住基通称町丁は区域が一致しない場合がある。<code>tools/build_censustown.py</code> で以下を適用し、結果を <code>data/censustown.js</code>＋<code>CENSUS_FLAG</code>（2020年）と <code>CENSUS_TOWN25*</code>＋<code>CENSUS_FLAG25</code>（2025年）に格納。</p>
 <h2 id="sec-2">ルール</h2>
 <ul><li>dup：同一国勢キーに複数町が対応 → 住基値が最も近い町に計上、他は対象外（null＋注記）</li><li>adj：親区域キーから対応済み子区域分を差し引いて比較（合計・男女・年齢とも）</li><li>boundary：子区域の一部が対応不可、または差引結果が0以下 → 対象外（null＋注記）</li></ul>
 <h2 id="sec-3">件数</h2>
@@ -105,6 +105,8 @@ footer{text-align:center;color:#667380;font-size:.82rem;padding:18px 16px 30px}
 <ul><li>堀川南 本郷町：5055→子区域4959を除算→96（住基54、差-42）。修正前は差-5,001</li><li>山室中部 町村：2532→子区域925を除算→1607（住基1593、差-14）</li><li>新庄 経堂：1263→子区域1060を除算→203（住基348、差＋145、残差あり）</li><li>東石金町・長江本町・不二越町・西中野町一丁目・向新庄町一丁目・新庄町一丁目ほか：同一名称の別地区に計上（近い方を採用）</li><li>田畠・婦中町西本郷・八尾町奥田ほか30町：区域不一致のため対象外</li><li>新庄北 新庄町：親区域が子区域の合計と一致し残余0 → 対象外</li></ul>
 <h2 id="sec-6">実差の可能性（要確認、修正なし）</h2>
 <ul><li>五福各区：全区で国勢＞住基3-4割（学生街の可能性）</li><li>藤ノ木 大島二丁目＋491、古里 婦中町長沢＋504、鵜坂 婦中町上田島＋357、大広田 海岸通＋322：住基＞国勢（新規住宅等の可能性）</li></ul>
+<h2 id="sec-7">2025年国勢調査 小地域集計の追加（2026-12-26）</h2>
+<ul><li>2026-12-01公表の人口等基本集計・小地域集計（第1-2表の男女別人口・世帯数、第3表の男女・年齢5歳階級別人口）を <code>CENSUS_TOWN25*</code> として追加し、2020年と同じルールで照合した。</li><li>件数：clean 1239／dup 13＋13／adj 12／adj-zero 1／boundary 30／非対応 140。対応値あり1,264/1,448町、町丁合計374,974。suspect（|住基−国勢|≥200）は28町で <code>CENSUS_FLAG25</code> に付与。</li><li>2025年データの「十区」「十一区」「十三区」表記は、住基側の「１０区」「１１区」「１３区」表記と同一視して対応した。</li><li>2026年11月に住基へ新設された「広田 問屋町二丁目」は2025年国勢調査に存在しないため、2025年国勢は対象外（null）。</li></ul>
 </article>
 <p class="back"><a href="../index.html">← 人口ビューアーに戻る</a></p>
 <p class="generated">このページは BOUNDARY.md から生成したHTML版です。編集用のMarkdown原本: <a href="./BOUNDARY.md">BOUNDARY.md</a></p>

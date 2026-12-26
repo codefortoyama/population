@@ -39,6 +39,9 @@ URLS = {
     # 国勢 2020 小地域（合計・5歳）
     "census2020_town.csv": "https://www.e-stat.go.jp/stat-search/file-download?statInfId=000032163319&fileKind=1",
     "census2020_town_320.bin": "https://www.e-stat.go.jp/stat-search/file-download?statInfId=000032163320&fileKind=1",
+    # 国勢 2025 小地域（人口等基本集計：第1-2表・第3表）
+    "census2025_town.csv": "https://www.e-stat.go.jp/stat-search/file-download?statInfId=000040527816&fileKind=1",
+    "census2025_townage.csv": "https://www.e-stat.go.jp/stat-search/file-download?statInfId=000040527818&fileKind=1",
     # 国勢 2015 全市 5歳（表4-3）
     "H27_age43_k1.bin": "https://www.e-stat.go.jp/stat-search/file-download?statInfId=000031472200&fileKind=1",
 }

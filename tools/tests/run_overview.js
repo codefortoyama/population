@@ -23,8 +23,10 @@ const script = `
       } catch(e) { fail++; out.push("FAIL " + kind + " " + age + " :: " + e.message); }
     }
   }
-  for (const [g,y] of [["age","2020"],["age","2015"],["age","2010"],["agesex","2020"],
-      ["lifesex","2020"],["town","2020"],["oaza","2020"],["district","2020"]]) {
+  for (const [g,y] of [["age","2025"],["agesex","2025"],["lifesex","2025"],
+      ["age","2020"],["age","2015"],["age","2010"],["agesex","2020"],
+      ["lifesex","2020"],["town","2025"],["oaza","2025"],["district","2025"],
+      ["town","2020"],["oaza","2020"],["district","2020"]]) {
     for (const inc of [true,false]) {
       try {
         rankYear.value = y; rankSus.checked = inc; showTab("rank");

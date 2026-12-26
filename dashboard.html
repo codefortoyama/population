@@ -174,14 +174,14 @@ body.wide .natgrid{gap:6px}
 <p>年齢別・町丁別に、国勢と住基の差（国勢−住基）を並べます。町丁系は差の大きい上位20位を表示します。</p>
 <details class="more"><summary>見方と用語</summary><p>年齢系は年齢順・全件、町丁系は差の絶対値順の上位20位までをグラフ表示します。「区域ずれ?」の表示・除外を切り替えできます（除外時も上位20位まで）。各グラフの「全件の表を見る」で全件の表を開けます。国勢・住基ともにあるもののみ集計。（注：調整＝親区域から子区域分を除算、区域ずれ?＝国勢と区域がずれている可能性、※＝一部に境界注記あり。詳しくは <a href="./docs/boundary.html">区域ずれの説明</a>／<a href="./docs/boundary_candidates.csv">候補一覧</a>。データの注意は<a href="./index.html#notes">ランディングページ</a>）</p></details>
 <div>
-<label for="rankYear"><b>対象年（年齢グループ用）:</b></label>
+<label for="rankYear"><b>対象年（年齢グループ・町丁グループ用）:</b></label>
 <select id="rankYear" class="ml">
 <option value="2025">2025年</option>
 <option value="2020">2020年</option>
 <option value="2015">2015年</option>
 <option value="2010">2010年</option>
 </select>
-<span class="hint ml2">町丁・町名・地区は国勢町丁データが2020年のみのため2020年表示（2025年の町丁別国勢は未公表）。2025年の年齢系は国勢2025-10と住基2025年9月末で比較。</span>
+<span class="hint ml2">町丁・町名・地区は2025年・2020年の国勢調査に対応（2015・2010年は2020年表示）。2025年の年齢系は国勢2025-10と住基2025年9月末で比較。</span>
 </div>
 <div class="row--sm">
 <label><input type="checkbox" id="rankSus" checked> 区域ずれ?（区域がずれている可能性がある町）を含める</label>
@@ -291,6 +291,17 @@ function NM(m){if(m==='all')return'全年齢';if(m==='a0')return'0-14歳';if(m==
 const LS={pre:[0],pri:[1],jun:[2],high:[3],univ:[4],w2340:[5,6,7],w4165:[8,9,10,11,12],w6675:[13,14],w76:[15,16,17,18,19,20]};
 function AG(a,m){if(!a)return null;const g=G3[m]||LS[m];if(g)return sum5(a,g);const i=+m.slice(1);return a[i]??null;}
 function fmt(v){return v==null?'-':Number(v).toLocaleString('en-US');}
+function flagList(year){return year===2025?(typeof CENSUS_FLAG25!=='undefined'?CENSUS_FLAG25:null):(typeof CENSUS_FLAG!=='undefined'?CENSUS_FLAG:null);}
+function flagNote(idxs,year){
+ const fl=flagList(year);if(!fl||!idxs)return '';
+ if(idxs.length===1&&fl[idxs[0]])return '／'+flagText(fl[idxs[0]]);
+ let n=0;idxs.forEach(i=>{if(fl[i])n++;});return n?'／※'+n+'町に境界注記あり':'';
+}
+function suspectNFor(idxs){
+ const f20=flagList(2020),f25=flagList(2025);let n=0;
+ idxs.forEach(i=>{if((f20&&f20[i]==='suspect')||(f25&&f25[i]==='suspect'))n++;});
+ return n;
+}
 function flagText(f){return f==='adj'?'国勢は親区域から子区域分を除いて比較':f==='boundary'?'区域不一致のため比較対象外':f==='dup'?'同一名称の別地区に計上':f==='suspect'?'国勢と区域がずれている可能性（要確認）':'';}
 function shortMonth(lb){const p=String(lb).split('-');return (p.length>1?+p[1]:lb)+'月';}
 function jukiDateLabel(lb){return String(lb).replace(/-10-01$/,'-09-30');}
@@ -369,21 +380,24 @@ function townSeptVals(idxs,sex){
  }
  return out;
 }
-function censusTownVals(idxs,sex){
- if(typeof CENSUS_TOWN==='undefined')return null;
- let arr=CENSUS_TOWN;
- if(sex==='M'&&typeof CENSUS_TOWN_M!=='undefined')arr=CENSUS_TOWN_M;
- if(sex==='F'&&typeof CENSUS_TOWN_F!=='undefined')arr=CENSUS_TOWN_F;
+function censusTownVals(idxs,sex,year){
+ const y25=(year===2025);
+ let arr=y25?(typeof CENSUS_TOWN25!=='undefined'?CENSUS_TOWN25:null):(typeof CENSUS_TOWN!=='undefined'?CENSUS_TOWN:null);
+ if(!arr)return null;
+ if(sex==='M')arr=y25?(typeof CENSUS_TOWN25_M!=='undefined'?CENSUS_TOWN25_M:null):CENSUS_TOWN_M;
+ if(sex==='F')arr=y25?(typeof CENSUS_TOWN25_F!=='undefined'?CENSUS_TOWN25_F:null):CENSUS_TOWN_F;
+ if(!arr)return null;
  let s=0,ok=false;
  idxs.forEach(i=>{const v=arr[i];if(v!=null){s+=v;ok=true;}});
  return ok?s:null;
 }
-function censusTownAgeVals(idxs,mode,sex){
- let arr=null;
- if(typeof CENSUS_TOWNAGE==='undefined')return null;
- arr=CENSUS_TOWNAGE;
- if(sex==='M'&&typeof CENSUS_TOWNAGE_M!=='undefined')arr=CENSUS_TOWNAGE_M;
- if(sex==='F'&&typeof CENSUS_TOWNAGE_F!=='undefined')arr=CENSUS_TOWNAGE_F;
+function censusTownAgeVals(idxs,mode,sex,year){
+ const y25=(year===2025);
+ let arr=y25?(typeof CENSUS_TOWNAGE25!=='undefined'?CENSUS_TOWNAGE25:null):(typeof CENSUS_TOWNAGE!=='undefined'?CENSUS_TOWNAGE:null);
+ if(!arr)return null;
+ if(sex==='M')arr=y25?(typeof CENSUS_TOWNAGE25_M!=='undefined'?CENSUS_TOWNAGE25_M:null):(typeof CENSUS_TOWNAGE_M!=='undefined'?CENSUS_TOWNAGE_M:null);
+ if(sex==='F')arr=y25?(typeof CENSUS_TOWNAGE25_F!=='undefined'?CENSUS_TOWNAGE25_F:null):(typeof CENSUS_TOWNAGE_F!=='undefined'?CENSUS_TOWNAGE_F:null);
+ if(!arr)return null;
  let s=0,ok=false;
  idxs.forEach(i=>{
   const a=arr[i];
@@ -423,11 +437,9 @@ function render(){
  const idxs=scopeMembers();
  const scopeName=(scopeKind==='city')?'全市':scopeKey;
  const ageName=NM(ageMode);
- let labels,S={all:null,M:null,F:null},notes,noteExtra='',suspectN=0;
- if(scopeKind!=='city'&&typeof CENSUS_FLAG!=='undefined'&&idxs){
-  if(idxs.length===1&&CENSUS_FLAG[idxs[0]])noteExtra='／'+flagText(CENSUS_FLAG[idxs[0]]);
-  else{let n=0;idxs.forEach(i=>{if(CENSUS_FLAG[i])n++;});if(n)noteExtra='／※'+n+'町に境界注記あり';}
-  idxs.forEach(i=>{if(CENSUS_FLAG[i]==='suspect')suspectN++;});
+ let labels,S={all:null,M:null,F:null},notes,suspectN=0;
+ if(scopeKind!=='city'&&idxs){
+  suspectN=suspectNFor(idxs);
  }
  if(scopeKind==='city'){
   labels=data.map(d=>d.date);
@@ -435,24 +447,27 @@ function render(){
   notes=data.map(d=>((C(d,ageMode,'all')!=null&&J(d,ageMode,'all')!=null)?'確定':'住基のみ'));
  }else if(ageMode==='all'){
   labels=TOWN_YEARS.slice();
+  const i25=TOWN_YEARS.indexOf('2025-09');
   SEXLIST.forEach(([nm,sx])=>{
    const juk=townSeptVals(idxs,sx);
    const cen=labels.map(_=>null);
-   const cc=censusTownVals(idxs,sx);
-   if(cc!=null)cen[0]=cc;
+   const c20=censusTownVals(idxs,sx,2020);
+   if(c20!=null)cen[0]=c20;
+   if(i25>=0){const c25=censusTownVals(idxs,sx,2025);if(c25!=null)cen[i25]=c25;}
    S[sx]={cen,juk};
   });
-  notes=labels.map((_,i)=>(i===0)?'国勢2020-10／住基2020-09'+noteExtra:'住基9月末（2026年のみ11月末）');
+  const e20=flagNote(idxs,2020),e25=flagNote(idxs,2025);
+  notes=labels.map((lb,i)=>(i===0)?'国勢2020-10／住基2020-09'+e20:(i===i25?'国勢2025-10／住基2025-09'+e25:'住基9月末（2026年のみ11月末）'));
  }else{
   labels=TOWNAGE_YEARS.slice();
   SEXLIST.forEach(([nm,sx])=>{
    const a20=townAgeVals(idxs,0,sx),a25=townAgeVals(idxs,1,sx);
    const juk=[AG(a20,ageMode),AG(a25,ageMode)];
-   const cen=[censusTownAgeVals(idxs,ageMode,sx),null];
-   if(cen[0]==null)cen[0]=null;
+   const cen=[censusTownAgeVals(idxs,ageMode,sx,2020),censusTownAgeVals(idxs,ageMode,sx,2025)];
    S[sx]={cen,juk};
   });
-  notes=labels.map((_,i)=>(i===0)?'国勢2020-10・住基2020-03（7か月差）'+noteExtra:'住基3月末・年齢内訳');
+  const e20=flagNote(idxs,2020),e25=flagNote(idxs,2025);
+  notes=['国勢2020-10・住基2020-03（7か月差）'+e20,'国勢2025-10・住基2025-03（7か月差）'+e25];
  }
  const dif={};
  SEXLIST.forEach(([nm,sx])=>{dif[sx]=labels.map((_,i)=>((S[sx].cen[i]!=null&&S[sx].juk[i]!=null)?S[sx].cen[i]-S[sx].juk[i]:null));});
@@ -464,13 +479,13 @@ function render(){
  kCensusLabel.textContent='国勢（'+ageName+'・'+scopeName+'）';
  kJukiLabel.textContent='住基（'+ageName+'・'+scopeName+'）';
  if(ci!=null){kCensus.textContent=cen[ci].toLocaleString()+'人';kCensusDate.textContent=labels[ci];}
- else{kCensus.textContent=(scopeKind==='city'?'未取得':'対象外');kCensusDate.textContent=(scopeKind==='city'?'2015・2020年のみ':'国勢対応なし（住基細分・秘匿等）');}
+ else{kCensus.textContent=(scopeKind==='city'?'未取得':'対象外');kCensusDate.textContent=(scopeKind==='city'?'2010・2015・2020・2025年のみ':'国勢対応なし（住基細分・秘匿等）');}
  if(ji!=null){kJuki.textContent=juk[ji].toLocaleString()+'人';kJukiDate.textContent=jukiDateLabel(labels[ji]);}
  else{kJuki.textContent='-';kJukiDate.textContent='データなし（秘匿・新設等）';}
  kDiffLabel.textContent='差（'+ageName+'・'+scopeName+'）国勢−住基';
  kDiff.textContent=(both!=null?(cen[both]-juk[both]).toLocaleString()+'人':'-');
  kDiffDate.textContent=(both!=null)?(jukiDateLabel(labels[both])===labels[both]?labels[both]:labels[both]+'／'+jukiDateLabel(labels[both]).slice(5)):'－';
- scopeNote.textContent=((scopeKind==='city')?'全市表示中：国勢と住基の差を表示します。':'表示中：'+scopeName+'（国勢2020-10対応分のみ差を表示。未対応は住基のみ）。')+noteExtra;
+ scopeNote.textContent=((scopeKind==='city')?'全市表示中：国勢と住基の差を表示します。':'表示中：'+scopeName+'（国勢2020-10・2025-10対応分の差を表示。未対応は住基のみ）。');
  if(suspectN>0){
   warnDyn.style.display='';
   warnDyn.innerHTML='<b>注意（区域ずれの可能性）：</b>選択中の'+esc(scopeName)+'に、国勢調査と住民基本台帳で区域（町丁の範囲）がずれている可能性がある町が'+suspectN+'件含まれます。差の値は境界の違いを含む場合があります。<a href="./docs/boundary.html">区域ずれの説明</a>／<a href="./docs/boundary_candidates.csv">一覧(CSV)</a>';
@@ -539,10 +554,15 @@ document.getElementById('townGo').addEventListener('click',()=>{
 document.getElementById('townSearch').addEventListener('change',()=>document.getElementById('townGo').click());
 document.getElementById('townClear').addEventListener('click',()=>{document.getElementById('townSearch').value='';setScope('city',null);});
 const RANKGROUPS=[['age','年齢（5歳階級）'],['agesex','年齢と性別'],['lifesex','ライフステージ・男女別'],['town','町丁別'],['oaza','町名集約'],['district','地区（大字）集約']];
+function townCensusContext(year){
+ const use25=(year==='2025'&&typeof CENSUS_TOWN25!=='undefined');
+ const T=use25?CENSUS_TOWN25:CENSUS_TOWN;
+ const F=use25?(typeof CENSUS_FLAG25!=='undefined'?CENSUS_FLAG25:null):(typeof CENSUS_FLAG!=='undefined'?CENSUS_FLAG:null);
+ const yi=TOWN_YEARS.indexOf((use25?'2025':'2020')+'-09');
+ return {T:T,F:F,jc:yi>=0?yi+1:1};
+}
 function rankRows(g,year){
  const cy=year+'-10-01';
- const hasC=(typeof CENSUS_TOWN!=='undefined');
- const hasF=(typeof CENSUS_FLAG!=='undefined');
  const out=[];
  if(g==='lifesex'){
   const r=data.find(d=>d.date===cy);
@@ -560,17 +580,19 @@ function rankRows(g,year){
    }
   });
  }else if(g==='town'){
-  TOWNS.forEach((t,i)=>{const f=(hasF&&CENSUS_FLAG[i])||'';out.push({label:t[0],c:hasC?CENSUS_TOWN[i]:null,j:t[1],f:f,sus:f==='suspect'});});
+  const cx=townCensusContext(year);
+  TOWNS.forEach((t,i)=>{const f=(cx.F&&cx.F[i])||'';out.push({label:t[0],c:cx.T[i],j:t[cx.jc],f:f,sus:f==='suspect'});});
  }else{
+  const cx=townCensusContext(year);
   const pool=(g==='oaza')?OAZA:DIST;
   Object.keys(pool).forEach(k=>{
    const idxs=pool[k].idx;
    let c=0,cc=false,j=0,jj=false,fl=false,sus=false;
    idxs.forEach(i=>{
-    if(hasC){const v=CENSUS_TOWN[i];if(v!=null){c+=v;cc=true;}}
-    const w=TOWNS[i][1];if(w!=null){j+=w;jj=true;}
-    if(hasF&&CENSUS_FLAG[i])fl=true;
-    if(hasF&&CENSUS_FLAG[i]==='suspect')sus=true;
+    const v=cx.T[i];if(v!=null){c+=v;cc=true;}
+    const w=TOWNS[i][cx.jc];if(w!=null){j+=w;jj=true;}
+    if(cx.F&&cx.F[i])fl=true;
+    if(cx.F&&cx.F[i]==='suspect')sus=true;
    });
    out.push({label:k,c:cc?c:null,j:jj?j:null,f:fl?'※':'',sus:sus});
   });
@@ -643,14 +665,15 @@ function renderRank(){
   rankCharts[g]=new Chart(document.getElementById('rankChart-'+g),cfg);
   document.getElementById('rankCount-'+g).textContent=(isAge?('全'+rows.length+'件（年齢順）'):('全'+rows.length+'件中 上位'+top.length+'位'))+((g==='town'||g==='oaza'||g==='district')?(excluded?('（区域ずれ? '+excluded+'件を除外）'):'（オレンジ＝区域ずれ?）'):'');
  });
- const susTotal=(typeof CENSUS_FLAG!=='undefined')?CENSUS_FLAG.filter(f=>f==='suspect').length:0;
+ const rFlags=townCensusContext(ry).F;
+ const susTotal=rFlags?rFlags.filter(f=>f==='suspect').length:0;
  document.getElementById('rankSusNote').textContent=inc?('（区域ずれ? '+susTotal+'件を含む）'):('（区域ずれ? '+susTotal+'件を除外）');
  refreshRankFull();
 }
 function rankFullHTML(g){
  const ry=document.getElementById('rankYear').value;
  const town=(g==='town'||g==='oaza'||g==='district');
- const yy=town?'2020':ry;
+ const yy=town?(ry==='2025'&&typeof CENSUS_TOWN25!=='undefined'?'2025':'2020'):ry;
  const all=rankRows(g,yy);
  const inc=document.getElementById('rankSus').checked;
  const rows=inc?all:all.filter(r=>!r.sus);

@@ -24,9 +24,11 @@ function check(label, ok, detail) {
 }
 
 const n = J("TOWNS.length");
-check("TOWNS == TOWNAGE20/25 == CENSUS_TOWN",
+check("TOWNS == TOWNAGE20/25 == CENSUS_TOWN(20/25)",
   n === J("TOWNAGE20.length") && n === J("TOWNAGE25.length") &&
-  n === J("CENSUS_TOWN.length") && n === J("CENSUS_TOWN_M.length"),
+  n === J("CENSUS_TOWN.length") && n === J("CENSUS_TOWN_M.length") &&
+  n === J("CENSUS_TOWN25.length") && n === J("CENSUS_TOWN25_M.length") &&
+  n === J("CENSUS_FLAG25.length"),
   "n=" + n);
 
 const EXPECT = {
@@ -44,6 +46,10 @@ check("towns T == M+F", tchk.bad === 0, tchk.n + " checked, " + tchk.bad + " mis
 
 const cchk = J(`CENSUS_TOWN.reduce((a,v,i)=>{const M=CENSUS_TOWN_M[i],F=CENSUS_TOWN_F[i];if(v!=null&&M!=null&&F!=null){a.n++;if(v!==M+F)a.bad++;}return a;},{n:0,bad:0})`);
 check("census T == M+F", cchk.bad === 0, cchk.n + " checked, " + cchk.bad + " mismatch");
+const c25chk = J(`CENSUS_TOWN25.reduce((a,v,i)=>{const M=CENSUS_TOWN25_M[i],F=CENSUS_TOWN25_F[i];if(v!=null&&M!=null&&F!=null){a.n++;if(v!==M+F)a.bad++;}return a;},{n:0,bad:0})`);
+check("census2025 T == M+F", c25chk.bad === 0, c25chk.n + " checked, " + c25chk.bad + " mismatch");
+check("census2025 matched towns", c25chk.n === 1264 && J("CENSUS_TOWN25.reduce((a,v)=>a+(v||0),0)") === 374974,
+  c25chk.n + " towns, sum " + J("CENSUS_TOWN25.reduce((a,v)=>a+(v||0),0)"));
 
 const cityOk = J(`__city.filter(r=>["2010-10-01","2015-10-01","2020-10-01"].includes(r.date)&&r.census)
   .every(r=>r.c5&&r.c5.length===21&&r.c5m&&r.c5f)

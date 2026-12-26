@@ -99,7 +99,7 @@ check("dashboard links to landing notes", /index\.html#notes/.test(dashboard));
 check("old ?tab= redirect", /location\.replace\('\.\/dashboard\.html'\+q\+location\.hash\)/.test(html));
 check("no misconduct wording", !/不正|改ざん|捏造/.test(html + dashboard + students));
 check("sitemap includes dashboard", fs.readFileSync(path.join(ROOT, "sitemap.xml"), "utf8").includes("dashboard.html"));
-check("eyecatch image exists", fs.existsSync(path.join(ROOT, "assets", "eyecatch.jpg")) && /assets\/eyecatch\.jpg/.test(html));
+check("landing has visible text heading", /<h1 class="hero-title">[^<]+<\/h1>/.test(html));
 check("eyecatch og image", /assets\/eyecatch-og\.jpg/.test(html + dashboard + students));
 const boundaryHtml = fs.readFileSync(path.join(ROOT, "docs", "boundary.html"), "utf8");
 check("site docs links use html", !/href=["'][^"']+\.md/.test(html + dashboard + students + boundaryHtml));

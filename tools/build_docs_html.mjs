@@ -434,7 +434,7 @@ ${parsed.html}
 <p class="back"><a href="../index.html">← 人口ビューアーに戻る</a></p>
 <p class="generated">このページは ${escapeHtml(source)} から生成したHTML版です。編集用のMarkdown原本: <a href="./${escapeAttr(source)}">${escapeHtml(source)}</a></p>
 </main>
-<footer>Copyright EvoLiNQ / Code for Toyama</footer>
+<footer>Copyright EvoLiNQ / Code for Toyama ／ <a href="https://www.evolinq.link/" target="_blank" rel="noopener noreferrer">開発元：株式会社EvoLiNQ（公式サイト）</a></footer>
 </body>
 </html>
 `;

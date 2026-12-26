@@ -31,7 +31,6 @@ addEventListener('load',function(){if('requestIdleCallback' in window){requestId
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://codefortoyama.github.io/population/assets/eyecatch-og.jpg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2032%2032'%3E%3Crect%20width='32'%20height='32'%20rx='6'%20fill='%230b3d6b'/%3E%3Ctext%20x='16'%20y='22'%20font-size='16'%20text-anchor='middle'%20fill='%23fff'%20font-family='sans-serif'%3E%E5%AF%8C%3C/text%3E%3C/svg%3E">
-<link rel="preload" as="image" href="./assets/eyecatch-1080.jpg" imagesrcset="./assets/eyecatch-720.jpg 720w, ./assets/eyecatch-1080.jpg 1080w, ./assets/eyecatch.jpg 1440w" imagesizes="100vw" fetchpriority="high">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="./assets/site.css">
 <style>
@@ -149,17 +148,92 @@ tbody tr.is-toyama:hover{background:#ffe8cc}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,.city-card{transition:none}.btn:hover,.city-card:hover{transform:none}}
 .question .q-link{display:inline-block;margin-top:12px;font-weight:700;font-size:.9rem}
 .question .q-link+.q-link{margin-left:16px}
+/* 2026 visual refresh */
+.hero{background:#102a2a;padding-top:22px;color:#fff}
+.hero h1.hero-media{width:min(1180px,calc(100% - 48px));margin:0 auto;overflow:hidden;background:#183b38;border:1px solid rgba(255,255,255,.12);border-radius:32px;box-shadow:0 30px 80px -34px #000}
+.hero-media img{aspect-ratio:21/9;object-fit:cover;object-position:center 48%;filter:saturate(.88) contrast(1.04)}
+.hero-copy{background:#102a2a;padding:0}
+.hero-inner{padding:42px 0 46px}
+.hero-lead{max-width:760px;margin:0;color:#dbe6e2;font-size:clamp(1rem,2vw,1.18rem);line-height:1.9;letter-spacing:.01em}
+.hero-actions .btn:not(.primary){border-color:rgba(255,255,255,.22);background:rgba(255,255,255,.08);color:#fff;box-shadow:none}
+.hero-actions .btn:not(.primary):hover{background:rgba(255,255,255,.14)}
+.hero-stats{grid-template-columns:repeat(3,1fr);gap:14px;margin-top:34px}
+.hero-stat{border-color:rgba(255,255,255,.16);border-radius:20px;background:rgba(255,255,255,.08);box-shadow:none;padding:20px 22px;backdrop-filter:blur(12px)}
+.hero-stat::before{height:2px;background:var(--accent)}
+.hero-stat span,.hero-stat em{color:#aebfba}
+.hero-stat b{color:#fff;font-size:2.15rem;letter-spacing:-.04em}
+.hero-stat .down{color:#ffb2bf}
+.hero-foot{border-color:rgba(255,255,255,.1);background:#0b2020;color:#aebfba;padding:14px 0}
+.toc{top:0;border:0;background:rgba(243,245,241,.9);box-shadow:0 10px 30px -24px rgba(16,42,42,.55)}
+.toc-inner{gap:6px;padding:0 18px}
+.toc a{padding:14px 13px;color:#4f625b;border-bottom-width:2px;font-size:.84rem}
+.toc a[aria-current="true"]{border-color:#91aa26;color:#102a2a}
+.section{padding:78px 0;scroll-margin-top:64px;background:var(--bg)}
+.section.alt{background:#e9eee9;border-color:#dce4dd}
+.section-head{max-width:810px;margin-bottom:30px}
+.section-head .kicker{display:inline-block;margin-bottom:12px;padding:5px 11px;border-radius:999px;background:#e2ecc5;color:#536313;letter-spacing:.13em;font-size:.75rem}
+.section-head h2{font-family:inherit;color:var(--navy);font-weight:850;letter-spacing:-.045em;line-height:1.28}
+.section-head p{color:#485a54;line-height:1.85}
+.card{background:#fff}
+.chart-wrap{height:390px;margin-top:18px}
+.chart-wrap.tall{height:440px}
+.split{grid-template-columns:minmax(0,1.45fr) minmax(280px,.62fr);gap:18px}
+.side-stats{gap:12px}
+.side-stat{border-radius:18px;background:#fff;border-color:#e0e6e1;padding:18px;box-shadow:var(--shadow-soft)}
+.side-stat b{font-size:1.55rem;letter-spacing:-.035em}
+.side-stat.highlight{background:var(--accent);border-color:#cbe44c}
+.side-stat.highlight span,.side-stat.highlight small{color:#4a581c}
+.city-grid{gap:16px}
+.city-card,.question{border-color:#e0e6e1;background:#fff;box-shadow:var(--shadow-soft)}
+.city-card::before{inset:0;height:4px;opacity:1;background:var(--city-accent)}
+.city-card h3{font-size:1.08rem;letter-spacing:-.02em}
+.city-card .tag{background:#eff3ee;color:#43554f}
+.questions{gap:16px}
+.question{padding:26px 24px}
+.question .no{background:var(--navy);box-shadow:none;border-radius:11px}
+.question h3{font-size:1.12rem;line-height:1.55;letter-spacing:-.025em}
+.question .q-link{padding:5px 0;color:#246c62;text-decoration-color:#aac2b9}
+.cta{margin-top:28px;border-radius:24px;background:var(--accent);color:var(--navy);box-shadow:0 24px 50px -32px rgba(16,42,42,.5);padding:26px 28px}
+.cta::after{background:radial-gradient(circle,rgba(255,255,255,.7),transparent 70%)}
+.cta p,.cta a{color:var(--navy)}
+.cta p{font-size:1rem}
+.notes{background:#fff;border-color:#e0e6e1;border-radius:24px;box-shadow:var(--shadow-soft)}
+.notes details{border-color:#e3e9e3}
+.notes summary{padding:16px 0}
+.notes summary::before{color:#7f941f}
+@media(max-width:860px){
+ .hero-stats{grid-template-columns:1fr 1fr}
+ .hero-stat:last-child{grid-column:1/-1}
+ .split{grid-template-columns:1fr}
+}
+@media(max-width:620px){
+ .hero{padding-top:12px}
+ .hero h1.hero-media{width:calc(100% - 24px);border-radius:22px}
+ .hero-media img{aspect-ratio:4/3}
+ .hero-inner{padding:28px 0 34px}
+ .hero-lead{font-size:.98rem}
+ .hero-stats{grid-template-columns:1fr}
+ .hero-stat:last-child{grid-column:auto}
+ .section{padding:52px 0}
+ .section-head h2{font-size:1.65rem}
+ .section-head p{font-size:.94rem}
+ .chart-wrap{height:330px}
+ .chart-wrap.tall{height:390px}
+ .cta{padding:22px}
+}
 </style>
+<link rel="stylesheet" href="./assets/twitch-theme.css">
 </head>
 <body>
 <a class="skip" href="#main">本文へ移動</a>
 <div class="site-bar"><div class="wrap"><nav class="site-nav" aria-label="サイト内の移動"><a href="./index.html" aria-current="page">ホーム</a><a href="./dashboard.html">町丁・年齢</a><a href="./dashboard.html?tab=rank">ランキング</a><a href="./dashboard.html?tab=national">全国比較</a><a href="./students.html">大学生×差</a></nav></div></div>
 
 <header class="hero">
-<h1 class="hero-media"><img src="./assets/eyecatch.jpg" srcset="./assets/eyecatch-720.jpg 720w, ./assets/eyecatch-1080.jpg 1080w, ./assets/eyecatch.jpg 1440w" sizes="100vw" width="1440" height="810" alt="富山市人口ビューアー。富山市の人口を、みんなで考える。" fetchpriority="high" decoding="async"></h1>
 <div class="hero-copy">
 <div class="wrap hero-inner">
-<p class="hero-lead">2025年国勢調査で、富山市の人口は399,197人。2010年の421,953人から22,756人減りました。人口は、暮らし、仕事、子育て、交通や施設のこれからを考えるための共通の材料です。数字をきっかけに、富山のこれからを一緒に考えませんか。</p>
+<p class="hero-label">人口データ / 富山市 / 2025</p>
+<h1 class="hero-title">富山の人口を見る。</h1>
+<p class="hero-lead">2025年国勢調査で、富山市の人口は399,197人。2010年の421,953人から22,756人減りました。全国47地点との比較や、町丁・年齢別のデータを確認できます。</p>
 <div class="hero-actions">
 <a class="btn primary" href="#trend">数字を見る</a>
 <a class="btn" href="./dashboard.html">ダッシュボードへ</a>
@@ -189,7 +263,7 @@ tbody tr.is-toyama:hover{background:#ffe8cc}
 <section class="section" id="trend">
 <div class="wrap">
 <div class="section-head">
-<p class="kicker">01 富山市の推移</p>
+<p class="kicker">富山市の推移</p>
 <h2>2010年をピークに、減少が続いています</h2>
 <p>国勢調査の人口は、2005年421,239人、2010年421,953人、2015年418,686人、2020年413,938人、2025年399,197人。2010年から15年間で22,756人（5.4%）減りました。</p>
 </div>
@@ -210,7 +284,7 @@ tbody tr.is-toyama:hover{background:#ffe8cc}
 <section class="section alt" id="compare">
 <div class="wrap">
 <div class="section-head">
-<p class="kicker">02 全国の県庁所在地と比べる</p>
+<p class="kicker">全国の県庁所在地と比べる</p>
 <h2>富山市は「47地点中23位」。減少率は中央より大きめです</h2>
 <p>46道府県の県庁所在地と東京23区（23区合計）の47地点で比べます。2025年の富山市の人口は399,197人で23位。2010→2025年の変化率は−5.4%で、減少が大きい順に19位です。</p>
 </div>
@@ -249,7 +323,7 @@ tbody tr.is-toyama:hover{background:#ffe8cc}
 <section class="section" id="toyama">
 <div class="wrap">
 <div class="section-head">
-<p class="kicker">03 富山の特徴</p>
+<p class="kicker">富山の特徴</p>
 <h2>減っているのは、主に子どもと現役世代です</h2>
 <p>2010年から2025年にかけて、0〜14歳と15〜64歳が減り、65歳以上は増えました。直近の2020→2025年では、0〜4歳が18.1%減る一方、75歳以上は14.6%増えています。</p>
 </div>
@@ -270,7 +344,7 @@ tbody tr.is-toyama:hover{background:#ffe8cc}
 <section class="section alt" id="cities">
 <div class="wrap">
 <div class="section-head">
-<p class="kicker">04 特徴的な都市の考察</p>
+<p class="kicker">特徴的な都市の考察</p>
 <h2>同じ県庁所在地でも、動きは大きく分かれます</h2>
 <p>2010→2025年の変化率で並べると、大きく伸びる都市、横ばいの都市、大きく減る都市に分かれます。ここでは代表的な都市をまとめました。背景は数字の傾向からの推測で、因果関係を証明するものではありません。</p>
 </div>
@@ -354,7 +428,7 @@ tbody tr.is-toyama:hover{background:#ffe8cc}
 <section class="section" id="think">
 <div class="wrap">
 <div class="section-head">
-<p class="kicker">05 これから考える</p>
+<p class="kicker">これから考える</p>
 <h2>人口は、答えではなく「考えるための材料」です</h2>
 <p>人口が減っているから何かをしなければならない、と決めつける必要はありません。何を大切にするかによって、見るべき数字も、選ぶ道も変わります。まずは気になる視点から、数字をのぞいてみてください。</p>
 </div>
@@ -388,7 +462,7 @@ tbody tr.is-toyama:hover{background:#ffe8cc}
 <section class="section alt" id="notes">
 <div class="wrap">
 <div class="section-head">
-<p class="kicker">06 データの注意書き</p>
+<p class="kicker">データの注意書き</p>
 <h2>数字を読む前に、知っておいてほしいこと</h2>
 <p>このページとダッシュボードの数字には、基準日・集計方法・区域の違いによる制約があります。ここにまとめました。</p>
 </div>
@@ -458,8 +532,8 @@ tbody tr.is-toyama:hover{background:#ffe8cc}
 
 <footer class="footer">
 <div class="wrap">
-<p>Copyright EvoLiNQ / Code for Toyama</p>
-<nav aria-label="フッター"><a href="./dashboard.html">ダッシュボード</a> ／ <a href="./students.html">大学生×差</a> ／ <a href="./docs/SOURCES.html">出典</a></nav>
+<p>Copyright <a href="https://www.evolinq.link/" target="_blank" rel="noopener noreferrer">EvoLiNQ</a> / Code for Toyama</p>
+<nav aria-label="フッター"><a href="./dashboard.html">ダッシュボード</a> ／ <a href="./students.html">大学生×差</a> ／ <a href="./docs/SOURCES.html">出典</a> ／ <a href="https://www.evolinq.link/" target="_blank" rel="noopener noreferrer">開発元：株式会社EvoLiNQ（公式サイト）</a></nav>
 </div>
 </footer>
 

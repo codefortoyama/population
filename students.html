@@ -51,43 +51,7 @@ main.app .card{margin:16px 0}
 .prefgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:2px 8px;font-size:.88em}
 .prefgrid label{white-space:nowrap;cursor:pointer}
 ol li{margin-bottom:6px}
-/* 2026 visual refresh */
-.site-header{padding-bottom:10px}
-main.app{width:min(1180px,100%);max-width:none;padding:22px 24px 64px}
-main.app .card{margin:18px 0}
-.ctrl{padding:18px;border:1px solid #dce5dd;border-radius:18px;background:#f4f8ef;align-items:flex-end}
-.ctrl label{display:grid;gap:5px;color:#40534c;font-size:.82rem;font-weight:750}
-.ctrl select{min-width:150px}
-.kpis{grid-template-columns:repeat(5,minmax(140px,1fr));gap:10px}
-.kpi{display:flex;min-height:148px;flex-direction:column;justify-content:center;text-align:left}
-.kpi:first-child{background:var(--accent);border-color:#cbdf4c}
-.kpi:first-child small{color:#435015}
-.kpi:first-child b{font-size:1.75rem}
-#prefBox{margin-top:16px;border:1px solid #dfe6df;border-radius:16px;background:#fff;padding:0 14px}
-#prefBox summary{padding:13px 0}
-#prefBox[open]{padding-bottom:10px}
-.prefbtns button{min-height:36px;border-color:#bdcbc3;border-radius:999px;color:#315b4f;font-weight:700}
-.prefbtns button.on{border-color:var(--navy);background:var(--navy);color:#fff}
-.prefgrid{padding:8px 2px 12px}
-.chartbox{padding:8px;border:1px solid #e4eae4;border-radius:18px;background:#fff}
-.card:has(.chartbox){box-shadow:0 28px 70px -40px rgba(16,42,42,.42)}
-.sources{background:#eef2ed;border-color:#dce4dc;box-shadow:none}
-.sources li{margin-bottom:8px}
-@media(max-width:960px){
- .kpis{grid-template-columns:repeat(auto-fit,minmax(155px,1fr))}
-}
-@media(max-width:700px){
- main.app{padding:14px 12px 48px}
- main.app .card{margin:12px 0}
- .ctrl{display:grid;grid-template-columns:1fr;padding:14px}
- .ctrl select{width:100%}
- .h520{height:390px}
- .chartbox{padding:3px;border-radius:14px}
- .kpis{grid-template-columns:1fr 1fr}
- .kpi{min-height:132px}
-}
 </style>
-<link rel="stylesheet" href="./assets/twitch-theme.css">
 </head>
 <body>
 <a class="skip" href="#main">本文へ移動</a>
